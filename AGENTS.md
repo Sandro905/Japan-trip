@@ -2,22 +2,27 @@
 
 > Documento operativo per chiunque debba modificare questo sito.
 > Leggere QUESTO file prima di toccare il codice. Il README.md copre solo l'hosting.
+> Chi arriva per **aggiungere contenuti** (il caso più frequente): leggere §1, §3, §4 e §10, poi seguire §8 e §11 per verificare e pubblicare.
 
 ---
 
 ## 1. Che cos'è questo progetto
 
-Sito statico **senza backend e senza build step** per un itinerario di viaggio in Giappone (25 gennaio – 3 febbraio 2027, 10 giorni), pensato per GitHub Pages. Deriva dalla stessa base del sito gemello `Bali-trip`.
+Sito statico **senza backend e senza build step** per un itinerario di viaggio in Giappone (25 gennaio – 3 febbraio 2027, 10 giorni), pubblicato con GitHub Pages. Single-page app in vanilla JS con routing via hash. Trilingue: **it / en / zh** (cinese semplificato). Deriva dalla stessa base del sito gemello `Bali-trip`, ma i due progetti sono indipendenti: modello dati ed estetica qui sono diversi, non copiare da là.
 
-**Stato attuale: scheletro.** I 10 giorni esistono con date corrette e segnaposto ("Da definire"); capitoli, valigia, prenotazioni, info e flessibilità sono array vuoti. Le sezioni vuote si nascondono da sole o mostrano `UI.empty`. Single-page app in vanilla JS con routing via hash. Trilingue: **it / en / zh** (cinese semplificato).
+- Sito online: https://sandro905.github.io/Japan-trip/
+- Repo (pubblico): https://github.com/Sandro905/Japan-trip — ramo `main`, ogni push pubblica (v. §11).
+
+**Stato dei contenuti: in costruzione** — il dettaglio di cosa c'è e cosa manca è in §10 e va tenuto aggiornato. Le sezioni senza contenuto si nascondono da sole o mostrano `UI.empty`: non riempirle con testo inventato.
 
 **Vincoli non negoziabili** (decisioni prese col proprietario del progetto):
 1. **Nessuna dipendenza, nessun bundler, nessun framework.** Solo file statici: aprire `index.html` deve bastare.
 2. **Tono impersonale in TUTTE le lingue.** IT: infinito ("Andare a Kyoto", "Prenotare in anticipo"), mai imperativo diretto ("Andate", "Prenota"). EN: frasi sostantivate ("Transfer to Kyoto", "Breakfast at the hotel"), evitare l'imperativo rivolto al lettore. ZH: forma standard impersonale (前往京都).
 3. **Ogni contenuto esiste nelle 3 lingue.** Non aggiungere mai testo in una lingua sola: la UI mostrerebbe `undefined`.
    **E ogni cosa si scrive una volta sola**: un record per elemento, con i testi tradotti dentro come `{ it, en, zh }`. Mai liste parallele per lingua, mai ricopiare il nome di un alloggio nei giorni (v. §3).
-4. **Niente dati personali.** Il sito è pubblico: mai numeri di prenotazione, nomi e cognomi, ID cliente, dati di pagamento, numeri di documento, email o telefoni privati, né PDF di conferma nel repo. Vanno bene i dati della struttura (nome, indirizzo, telefono dell'hotel) e quelli del viaggio (date, orari, numeri di volo).
-5. **Mobile-first**: il sito viene usato su telefono, in viaggio, spesso offline.
+4. **Solo contenuti forniti dal proprietario.** Non inventare tappe, orari, prezzi, ristoranti o consigli per riempire i vuoti. Ciò che si deduce o si calcola (es. durata di un volo dagli orari) va segnalato al proprietario nel resoconto; ciò che manca resta segnaposto (`TBD`) o vuoto.
+5. **Niente dati personali.** Il sito è pubblico: mai numeri di prenotazione, nomi e cognomi, ID cliente, dati di pagamento, numeri di documento, email o telefoni privati, né PDF di conferma nel repo. Vanno bene i dati della struttura (nome, indirizzo, telefono dell'hotel) e quelli del viaggio (date, orari, numeri di volo).
+6. **Mobile-first**: il sito viene usato su telefono, in viaggio, spesso offline.
 
 ---
 
@@ -32,7 +37,8 @@ sw.js               Service worker (cache offline). Bump di CACHE a ogni release
 files/*.md          Itinerario completo scaricabile (opzionale; attivarlo con TRIP.download).
 img/                Foto: copertine day1.jpg … day10.jpg (v. §6) e foto delle schede prenotazione.
 tools/smoke.js      Test: renderizza tutte le rotte × 3 lingue. Eseguire dopo OGNI modifica.
-tools/serve.ps1     Server statico locale per l'anteprima (v. .claude/launch.json, porta 8010).
+tools/serve.ps1     Server statico locale per l'anteprima (porta 8010).
+.claude/launch.json Configurazione "static" per avviare lo stesso server dagli strumenti di anteprima.
 README.md           Istruzioni di hosting per l'utente finale.
 AGENTS.md           Questo file.
 ```
@@ -93,7 +99,7 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 ### 3.3 Altre strutture
 - `PACKING` → `[{ h: {it,en,zh}, items: [{ id, it, en, zh }, …] }, …]`.
   Le spunte sono salvate in localStorage con chiave `jp_pk_<id>`: l'`id` è una parola stabile scelta per la voce (minuscole, cifre, trattini; unica in tutta la valigia). Riordinare, inserire in mezzo o spostare di gruppo non tocca le spunte già fatte. ⚠️ Non cambiare né riusare un `id` dopo la pubblicazione: la spunta è legata a quello. Id mancante o duplicato → il rendering fallisce (e lo smoke test con lui).
-- `BOOKINGS` → `[{ id?, cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [[etichetta, valore], …] }, …]`. `what`, `sub`, etichetta e valore sono stringa o `{it,en,zh}`. `cat` è un `id` di `BOOKING_CATS` (alloggi, voli, ristoranti, attivita, trasporti). `id` serve agli alloggi: è ciò che i giorni mettono in `stay` (un id inesistente fa fallire il rendering, apposta). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Per le etichette ricorrenti delle righe usare `LBL` (`LBL.stay`, `LBL.checkInOut`, `LBL.status`, …) e aggiungerne lì di nuove invece di riscriverle. Niente dati personali (v. §1, regola 4).
+- `BOOKINGS` → `[{ id?, cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [[etichetta, valore], …] }, …]`. `what`, `sub`, etichetta e valore sono stringa o `{it,en,zh}`. `cat` è un `id` di `BOOKING_CATS` (alloggi, voli, ristoranti, attivita, trasporti). `id` serve agli alloggi: è ciò che i giorni mettono in `stay` (un id inesistente fa fallire il rendering, apposta). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Per le etichette ricorrenti delle righe usare `LBL` (`LBL.stay`, `LBL.checkInOut`, `LBL.status`, …) e aggiungerne lì di nuove invece di riscriverle. Niente dati personali (v. §1, regola 5).
 - `INFO` → `{ bureaucracy: [{it,en,zh}, …], health: […], transit: […], practical: […] }`. `bureaucracy` è una checklist spuntabile: le sue voci hanno un `id` come quelle della valigia (chiavi `jp_bur_<id>`).
 - `FLEX` → `[{ what: {it,en,zh}, day: {it,en,zh}, recovery: {it,en,zh} }, …]`.
 - `CHAPTERS` → `[{ n, where, nights, vibe }, …]` (testi: stringa o `{it,en,zh}`).
@@ -111,6 +117,10 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 **Aggiungere una voce alla valigia** → aggiungere un `{ id, it, en, zh }` agli `items` del gruppo giusto in `PACKING`, in qualsiasi posizione, con un `id` nuovo.
 
 **Aggiungere un alloggio** → nuovo record in `BOOKINGS` con `cat: "alloggi"` e un `id`; poi `stay: "<id>"` nei giorni in cui ci si dorme (il giorno del check-out NON lo ha: il chip di check-out compare da solo). Aggiungere a mano le tappe di check-in/check-out nelle timeline.
+
+**Aggiungere un volo** → due posti, entrambi: (1) scheda in `BOOKINGS` con `cat: "voli"`, righe `LBL.date` / `LBL.times` / `LBL.duration`, `flightStatus` = `https://www.flightradar24.com/data/flights/<numero volo minuscolo>`; (2) tappe nella timeline del giorno, raggruppate con `grp` + titolo in `groups` (partenza, eventuali scali, arrivo), con `places` sugli aeroporti. Orari sempre locali; se i fusi sono diversi dirlo nella descrizione. Esempio completo: HB321 nel giorno 10.
+
+**Inserire una prenotazione da un PDF/email di conferma** → estrarre solo i dati della struttura e del soggiorno (nome, indirizzo, telefono della struttura, date, orari di check-in/out, tipo di camera, cosa è incluso, condizioni di cancellazione, cosa serve al check-in). Lasciare fuori numero di prenotazione, nomi, ID cliente, carta. Non copiare il PDF nel repo. Esempio completo: Sapporo Garden Palace.
 
 **Aggiungere una lingua** → (1) nuova chiave in `UI` e in ogni oggetto `{ it, en, zh }` di `data.js` (`TRIP.name`, `DAYS`, `PACKING`, `INFO`, `BOOKINGS`, `BOOKING_CATS`, `LBL`, `FLEX`, `CHAPTERS`, `TBD`, `NONE`); (2) in `app.js` aggiungere il codice lingua a `LANGS` e l'etichetta del bottone in `langSwitcherHTML()`; (3) estendere `tools/smoke.js` (array `langs`).
 
@@ -184,7 +194,11 @@ powershell -File tools/serve.ps1 -Port 8010     # prova manuale su http://localh
 
 Lo smoke test fallisce anche se nell'HTML compaiono `undefined` o `[object` — è il segnale tipico di una **traduzione mancante**. Finché i contenuti sono vuoti il test accetta anche la nota `class="empty"` su valigia e prenotazioni. Il primo posto dove guardare è la chiave `{ it, en, zh }` appena toccata.
 
-Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagina giorno (bottone 📍 apre il posto giusto) → valigia (spunta persiste al reload) → download .md funziona.
+Limite dello smoke test: controlla che le pagine si disegnino, non che i dati abbiano senso. Non si accorge di una riga duplicata, di una traduzione sbagliata o di un orario errato: rileggere sempre ciò che si è inserito, nelle tre lingue. Prova solo i giorni 1, 4, 7 e 10: se si tocca un altro giorno, aprirlo a mano.
+
+Verifica a vista (obbligatoria quando cambia qualcosa di visibile): avviare il server locale, aprire a larghezza telefono (375 px; per modifiche di layout anche 320 px) le pagine toccate, in **entrambi i temi** e almeno in italiano e cinese. Controllare che la pagina non scorra in orizzontale.
+
+Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagina giorno (bottone 📍 apre il posto giusto) → valigia (spunta persiste al reload, e resta sulla voce giusta dopo un riordino) → interruttore tema → download .md funziona (se `TRIP.download` è impostato).
 
 ---
 
@@ -194,6 +208,52 @@ Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagi
 - Non usare `innerHTML` con testo utente non passato da `esc()` (in `app.js`).
 - Non rimuovere il fallback a gradiente delle copertine.
 - Non cambiare i percorsi relativi in assoluti (`/css/...`): su GitHub Pages il sito vive in una sottocartella (`/nomerepo/`) e i path assoluti si rompono.
-- Non inserire dati personali in nessun file del repo (v. §1, regola 4).
+- Non inserire dati personali in nessun file del repo (v. §1, regola 5).
 - Non usare localStorage/sessionStorage senza il prefisso `jp_` (in `app.js`: costante `NS`): l'origine è condivisa con gli altri siti di viaggio.
 - Non tradurre i nomi propri (ristoranti, templi, hotel): restano in originale in tutte le lingue.
+
+---
+
+## 10. Stato dei contenuti (aggiornare a ogni inserimento)
+
+**Inserito**
+- Giorni 1–10: date corrette (lun 25 gen → mer 3 feb 2027).
+- Alloggio: Sapporo Garden Palace, 26 → 30 gen (4 notti). Scheda in `BOOKINGS`, `stay` nei giorni 2–5, tappa di check-in nel giorno 2 (15:00) e di check-out nel giorno 6 (11:00).
+- Volo di ritorno: HB321 Tokyo Narita 15:10 → Hong Kong 19:50, 3 feb. Scheda in `BOOKINGS` e tappe nel giorno 10.
+
+**Segnaposto o provvisorio**
+- Titoli dei giorni 2–9 = `TBD`; i giorni 1, 3, 4, 5, 7, 8, 9 hanno una sola tappa segnaposto; il giorno 6 ha solo il check-out.
+- `emoji` e `grad` di tutti i giorni sono provvisori, scelti prima di conoscere l'itinerario: adattarli al contenuto reale del giorno.
+- `area` è compilata solo per i giorni 2–5 (Sapporo) e 10.
+- Durata del volo HB321 (~5h40) calcolata dagli orari, non da un documento; il link `flightStatus` non è stato verificato.
+
+**Mancante** (non si sa ancora, chiedere al proprietario)
+- Volo di andata e tutto il giorno 1; alloggio della notte del 25 gen.
+- Alloggi dal 30 gen al 3 feb (giorni 6–9) e trasferimento a Narita del giorno 10.
+- Tutte le tappe giornaliere; `CHAPTERS`, `PACKING`, `INFO`, `FLEX`; mappa (`TRIP.mapId`) e itinerario scaricabile (`TRIP.download`).
+
+**Idee discusse col proprietario e NON ancora fatte** — non realizzarle di propria iniziativa, proporle:
+- vista "Oggi": aprire la home sul giorno corrente durante il viaggio, con la prossima tappa evidenziata;
+- offline più solido: font salvati in locale (ora arrivano da Google e offline si ripiega sui font di sistema), foto in cache alla prima visita, manifest per installare il sito sulla schermata Home;
+- nome e indirizzo in giapponese per ogni posto, con schermata a caratteri grandi da mostrare a un tassista;
+- tipo di tappa "treno" (linea, stazione di partenza/arrivo, durata);
+- test che validi i dati (stessa struttura nelle tre lingue, id unici, `stay` esistenti) oltre al rendering;
+- schede prenotazione: mostrare le note lunghe a tutta larghezza o dietro un "mostra dettagli".
+
+---
+
+## 11. Pubblicare
+
+Il sito è servito da GitHub Pages dal ramo `main` (cartella radice) del repo pubblico `Sandro905/Japan-trip`: **ogni push su `main` va online** dopo circa un minuto. Non c'è altro passaggio di deploy.
+
+Prima di ogni push:
+1. `node tools/smoke.js` verde e verifica a vista (§8).
+2. **Alzare la versione della cache** in `sw.js` (§7) se è cambiato qualunque file del sito (`index.html`, `css/`, `js/`, `img/`, `files/`). Non serve per modifiche ai soli `.md` o a `tools/`.
+3. Rileggere il diff cercando dati personali (§1, regola 5): il repo è pubblico e la cronologia non si ritira.
+4. Aggiornare §10 di questo file.
+
+**Email dei commit.** I commit devono usare l'indirizzo anonimo di GitHub del proprietario (`<id>+Sandro905@users.noreply.github.com`, lo stesso che compare in `git log`), mai un indirizzo personale. È impostato nel `git config` locale di questa cartella, ma un clone nuovo non lo eredita: prima del primo commit controllare con `git config user.email` e, se serve, impostarlo copiandolo da `git log -1 --format=%ae`.
+
+Commit e push si fanno solo quando il proprietario lo chiede. Dopo il push, controllare che https://sandro905.github.io/Japan-trip/ risponda e mostri la modifica.
+
+Cose che NON si fanno senza chiedere: cambiare la visibilità del repo, riscrivere la cronologia già pubblicata, toccare il repo `Bali-trip`.

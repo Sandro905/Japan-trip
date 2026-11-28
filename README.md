@@ -3,14 +3,13 @@
 Sito statico trilingue (IT / EN / 中文), mobile-first, senza backend: pensato per GitHub Pages.
 Nato dalla stessa base del sito Bali 2026, con estetica propria ("inchiostro e neve").
 
-> **Stato: scheletro.** I 10 giorni esistono con le date giuste, ma i contenuti (tappe, alloggi, valigia, prenotazioni, info) sono ancora da inserire in `js/data.js`.
+**Sito online:** https://sandro905.github.io/Japan-trip/
 
-## Come pubblicarlo su GitHub Pages (2 minuti)
+> **Stato: in costruzione.** I 10 giorni hanno le date giuste; per ora sono inseriti un hotel e il volo di ritorno. Il resto dell'itinerario va aggiunto in `js/data.js`.
 
-1. Creare un repository su GitHub (es. `Japan-trip`), pubblico o privato con Pages abilitato.
-2. Caricare **tutto il contenuto di questa cartella** nella root del repo (index.html deve stare nella root).
-3. Su GitHub: **Settings → Pages → Source: Deploy from a branch → Branch: `main` / root → Save**.
-4. Dopo ~1 minuto il sito è online su `https://<utente>.github.io/Japan-trip/`.
+## Pubblicazione
+
+Il sito è pubblicato con GitHub Pages dal ramo `main` di questo repo: ogni push su `main` va online dopo circa un minuto. Il repo è pubblico, perché il piano gratuito di GitHub non permette Pages sui repo privati: per questo nel repo non devono mai finire dati personali (numeri di prenotazione, documenti, email private).
 
 ## Per chi sviluppa
 
@@ -34,11 +33,12 @@ img/                → foto personali (opzionali)
 ## Foto personali (opzionale)
 
 Mettere in `img/` file chiamati `day1.jpg`, `day2.jpg`, … `day10.jpg`:
-le copertine dei giorni useranno automaticamente le foto; senza foto restano i gradienti grafici.
+la testata di ogni giorno e il riquadro nella scheda della home useranno automaticamente la foto; senza foto restano il gradiente e l'emoji del giorno.
 Consiglio: foto orizzontali, ~1200 px di larghezza, pesate (<300 KB) per la velocità.
 
 ## Note
 
-- La lingua scelta e le spunte (valigia, burocrazia) sono salvate nel telefono (localStorage, chiavi `jp_…`).
+- La lingua scelta, le spunte (valigia, burocrazia) e l'eventuale scelta del tema sono salvate nel telefono (localStorage, chiavi `jp_…`).
+- Tema chiaro/scuro: segue l'impostazione del telefono; il bottone sole/luna in alto lo cambia a mano.
 - I link 📍 aprono Google Maps sul posto giusto.
 - Sezioni senza contenuto (capitoli, mappa, flessibilità, download) restano nascoste finché non vengono compilate.
