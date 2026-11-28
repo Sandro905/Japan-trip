@@ -136,6 +136,8 @@ Direzione: **"inchiostro e neve"** — carta washi, inchiostro sumi, indaco, un 
 | `--ume` | `#C9708C` | fiore di pruno: solo gradienti copertine |
 | `--kinu` | `#E9E3D6` | chip |
 
+**Tema notturno**: segue l'impostazione del telefono (`prefers-color-scheme: dark`). In `style.css` il blocco `@media (prefers-color-scheme:dark)` ridefinisce SOLO i token (notte indaco, stessi accenti schiariti). Regola: nel CSS mai colori fissi per testo, sfondi e bordi — sempre token o `color-mix()` di token, altrimenti il tema scuro si rompe. Token di servizio: `--on-ai` (testo sopra un fondo indaco), `--spine-night` (ultimo colore della spina). I callout prendono il colore da `--c`. Dopo modifiche di stile controllare entrambi i temi.
+
 Font (Google Fonts, caricati in `index.html`): **Shippori Mincho** = display/titoli · **Zen Kaku Gothic New** = corpo · **DM Mono** = orari, chip, etichette tecniche. In cinese (`html[lang="zh-Hans"]`) il display passa a **Noto Serif SC** e il corpo ai font di sistema, perché i font giapponesi non coprono i caratteri semplificati. Non introdurre altri font.
 
 Icone: la barra in basso usa icone SVG a tratto (inline in `index.html`, colore `currentColor`); i titoli di pagina non hanno emoji. Le emoji restano solo dove servono a riconoscere il contenuto (tappe della timeline, copertine, categorie delle prenotazioni).

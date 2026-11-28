@@ -12,6 +12,8 @@
   --ink:#1B1D2A;         /* sumi */
   --ink-soft:#5A5D6B;
   --ai:#1F2F4F;          /* indigo — primary */
+  --on-ai:#FFFFFF;       /* text on an indigo fill */
+  --spine-night:#141A2E; /* last stop of the timeline spine */
   --sora:#3F6C8F;        /* winter sky — cool accent */
   --shu:#C8402B;         /* vermilion — warm accent, use sparingly */
   --kin:#B8924A;         /* gold */
@@ -26,6 +28,28 @@
   --font-body:"Zen Kaku Gothic New",system-ui,sans-serif;
   --font-mono:"DM Mono",ui-monospace,monospace;
 }
+/* ---- Night theme: follows the phone setting. Indigo night, same accents, lifted
+   so they stay legible. Only tokens change: never hard-code a colour elsewhere. ---- */
+:root{color-scheme:light dark}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11162A;
+    --card:#1A2038;
+    --ink:#ECE7DB;
+    --ink-soft:#A4A9BC;
+    --ai:#AFC4E4;
+    --on-ai:#11162A;
+    --sora:#82ADCF;
+    --shu:#E5634C;
+    --kin:#D3AE63;
+    --ume:#DB8FA8;
+    --kinu:#272E4A;
+    --line:#303858;
+    --spine-night:#6A7396;
+  }
+  .bookcard .bphoto,.daycard .thumb .ph{filter:brightness(.9)}
+}
+
 /* Simplified Chinese: Japanese faces lack many simplified glyphs → use SC faces. */
 html[lang="zh-Hans"]{
   --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
@@ -53,8 +77,8 @@ body{
 /* ---------- Top bar ---------- */
 .topbar{
   position:sticky;top:0;z-index:40;
-  background:rgba(244,241,234,.92);
-  background:color-mix(in srgb, var(--bg) 90%, white);
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 95%, transparent);
   backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
@@ -78,7 +102,7 @@ body{
   padding:6px 9px;border-radius:var(--radius-s);border:1px solid var(--line);
   background:transparent;color:var(--ink-soft);cursor:pointer;
 }
-.langs button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+.langs button.on{background:var(--ai);color:var(--on-ai);border-color:var(--ai)}
 
 /* ---------- Bottom nav ---------- */
 .bottomnav{
@@ -216,7 +240,7 @@ body{
 /* download button */
 .btn{
   display:inline-flex;align-items:center;gap:8px;
-  background:var(--ai);color:#fff;text-decoration:none;
+  background:var(--ai);color:var(--on-ai);text-decoration:none;
   padding:12px 18px;border-radius:var(--radius-s);font-weight:700;font-size:.92rem;
   border:none;cursor:pointer;
 }
@@ -253,7 +277,7 @@ body{
     var(--sora) 36%,   /* cold noon sky */
     var(--kin) 64%,    /* low gold sun  */
     var(--shu) 84%,    /* vermilion dusk*/
-    #141A2E 100%);     /* night         */
+    var(--spine-night) 100%); /* night   */
 }
 .tstop{position:relative;padding:0 0 22px 18px}
 .tstop:last-child{padding-bottom:4px}
@@ -308,9 +332,15 @@ body{
   border-radius:var(--radius);padding:14px 16px;margin:14px 0;font-size:.88rem;
   border:1px solid;border-left-width:3px;
 }
-.callout.planb{background:#FBEFEA;border-color:#E6BFB3;border-left-color:var(--shu);color:#6A2A1C}
-.callout.notes{background:#F3EFE3;border-color:#DDD3BB;border-left-color:var(--kin);color:#4A3F25}
-.callout.transport{background:#EAF0F5;border-color:#C6D5E1;border-left-color:var(--sora);color:#1F2F4F}
+.callout.planb{--c:var(--shu)}
+.callout.notes{--c:var(--kin)}
+.callout.transport{--c:var(--sora)}
+.callout{
+  background:color-mix(in srgb, var(--c) 9%, var(--card));
+  border-color:color-mix(in srgb, var(--c) 32%, var(--card));border-left-color:var(--c);
+  color:var(--ink);
+}
+.callout h3{color:color-mix(in srgb, var(--c) 55%, var(--ink))}
 .callout h3{font-family:var(--font-display);font-size:.9rem;margin-bottom:6px;display:flex;align-items:center;gap:6px}
 .callout ul{padding-left:18px;display:grid;gap:5px}
 
