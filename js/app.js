@@ -35,6 +35,12 @@
   }
 
   const dayLabel = (n) => (lang === "zh" ? "第" + n + "天" : t().day + " " + n);
+  // 1 → 一, 12 → 十二 (day counter on the home cards: 一日目 = "day one")
+  function kanjiNum(n) {
+    const k = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    const tens = Math.floor(n / 10), ones = n % 10;
+    return (tens > 1 ? k[tens] : "") + (tens ? "十" : "") + k[ones];
+  }
   const emptyNote = () => `<div class="empty">${esc(t().empty)}</div>`;
 
   function coverStyle(d) {
@@ -135,16 +141,15 @@
             const st = stayOf(d);
             const sub = [d.area[lang], st ? L(st.what) : ""].filter(Boolean).map(esc).join(" · ");
             return `
-            <a class="daycard" href="#/day/${d.num}">
-              <div class="cover" style="${coverStyle(d)}">
-                <span class="dn">${dayLabel(d.num)}</span>
-                <span class="de">${d.emoji}</span>
-              </div>
+            <a class="daycard" href="#/day/${d.num}" aria-label="${esc(dayLabel(d.num))}: ${esc(d.title[lang])}">
+              <span class="band" style="background:linear-gradient(180deg,${d.grad[0]},${d.grad[1]})"></span>
+              <div class="num"><b>${d.num}</b><i lang="ja">${kanjiNum(d.num)}日目</i></div>
               <div class="body">
+                <div class="d">${esc(d.date[lang])}</div>
                 <div class="t">${esc(d.title[lang])}</div>
                 ${sub ? `<div class="s">${sub}</div>` : ""}
-                <div class="d">${esc(d.date[lang])}</div>
               </div>
+              <div class="thumb"><span class="em">${d.emoji}</span><span class="ph" style="background-image:url('img/day${d.num}.jpg')"></span></div>
             </a>`;
           }).join("")}
         </div>

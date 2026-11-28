@@ -169,22 +169,41 @@ body{
 .chapter .s{color:var(--ink-soft);font-size:.9rem}
 .chapter .nights{font-family:var(--font-mono);font-size:.68rem;color:var(--sora);font-weight:400}
 
-/* day list on home */
+/* day list on home — sober "index card": colour is only a thin band,
+   the day number is the hero (with its Japanese counter underneath) */
 .daylist{display:grid;gap:10px}
 .daycard{
-  display:block;text-decoration:none;color:inherit;
+  display:grid;grid-template-columns:5px 60px minmax(0,1fr) auto;align-items:stretch;
+  text-decoration:none;color:inherit;
   border-radius:var(--radius);overflow:hidden;
   border:1px solid var(--line);background:var(--card);
   transition:transform .15s ease;
 }
 .daycard:active{transform:scale(.985)}
-.daycard .cover{
-  height:74px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px;color:#fff;position:relative;
-  background-size:cover;background-position:center;
+.daycard .num{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:14px 0;border-right:1px solid var(--line);
 }
-/* seigaiha (wave) pattern, faint, over the gradient */
-.daycard .cover::before,.dayhero::before{
+.daycard .num b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1;color:var(--ink)}
+.daycard .num i{
+  font-style:normal;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:.66rem;line-height:1;letter-spacing:.12em;color:var(--shu);
+}
+.daycard .body{padding:13px 14px;min-width:0;align-self:center}
+.daycard .body .d{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sora)}
+.daycard .body .t{font-weight:700;font-family:var(--font-display);font-size:1.05rem;margin-top:3px}
+.daycard .body .s{color:var(--ink-soft);font-size:.84rem;margin-top:1px}
+/* thumb: the emoji on a paper tile; a personal photo (img/dayN.jpg) covers it if present */
+.daycard .thumb{
+  position:relative;align-self:center;margin-right:12px;
+  width:50px;height:50px;border-radius:var(--radius-s);overflow:hidden;
+  background:var(--kinu);display:grid;place-items:center;
+}
+.daycard .thumb .em{font-size:1.35rem;line-height:1}
+.daycard .thumb .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* seigaiha (wave) pattern, faint, over the day-page hero gradient */
+.dayhero::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background-image:
     radial-gradient(circle at 50% 100%, transparent 9px, rgba(255,255,255,.16) 9px 10px, transparent 10px 14px, rgba(255,255,255,.16) 14px 15px, transparent 15px 19px, rgba(255,255,255,.16) 19px 20px, transparent 20px),
@@ -192,15 +211,6 @@ body{
   background-size:40px 20px;
   background-position:0 0,20px 10px;
 }
-.daycard .cover .dn{
-  font-family:var(--font-display);font-weight:800;font-size:1.6rem;
-  position:relative;text-shadow:0 1px 8px rgba(0,0,0,.3);
-}
-.daycard .cover .de{font-size:1.7rem;position:relative}
-.daycard .body{padding:12px 16px}
-.daycard .body .t{font-weight:700;font-family:var(--font-display);font-size:1.02rem}
-.daycard .body .s{color:var(--ink-soft);font-size:.85rem;margin-top:2px}
-.daycard .body .d{font-family:var(--font-mono);font-size:.68rem;color:var(--sora);margin-top:6px}
 
 /* download button */
 .btn{

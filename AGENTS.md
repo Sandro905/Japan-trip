@@ -143,9 +143,11 @@ Icone: la barra in basso usa icone SVG a tratto (inline in `index.html`, colore 
 **Elementi firma — NON rimuovere né banalizzare**:
 - la spina della timeline (`.timeline::before`): gradiente verticale che racconta una giornata d'inverno (alba color pruno → cielo freddo → oro → tramonto vermiglio → notte);
 - il sigillo `.hanko` (旅) nell'hero della home e il punto rosso del brand (hinomaru);
-- il motivo a onde seigaiha sulle copertine (`.cover::before`, `.dayhero::before`), solo CSS.
+- il motivo a onde seigaiha sulla testata della pagina giorno (`.dayhero::before`), solo CSS;
+- il contatore giapponese sotto il numero del giorno nelle schede della home (一日目, 二日目… da `kanjiNum()` in `app.js`).
 
-Copertine: gradiente `d.grad` sempre dipinto; se esiste `img/dayN.jpg` viene mostrata sopra (doppio `background-image`, la foto mancante fallisce in silenzio). Nuovi giorni: scegliere 2 colori dal design system coerenti col "mood" del giorno.
+Schede dei giorni in home: volutamente sobrie, su carta. Il colore `d.grad` è solo una fascia sottile a sinistra; a destra un riquadro con l'emoji del giorno, coperto dalla foto `img/dayN.jpg` se esiste. Non tornare alle copertine a gradiente pieno.
+Testata della pagina giorno (`.dayhero`): qui il gradiente `d.grad` è pieno e sempre dipinto; se esiste `img/dayN.jpg` viene mostrata sopra (doppio `background-image`, la foto mancante fallisce in silenzio). Nuovi giorni: scegliere 2 colori dal design system coerenti col "mood" del giorno.
 
 ---
 
