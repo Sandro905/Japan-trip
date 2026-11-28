@@ -309,7 +309,7 @@
         ${b.img ? `<img class="bphoto" src="${esc(b.img)}" alt="${esc(what)}" loading="lazy">` : ""}
         <div class="bw"><span>${b.s}</span> <span>${b.map ? `<a href="${b.map}" target="_blank" rel="noopener">${esc(what)}</a>` : esc(what)}</span></div>
         ${b.sub ? `<div class="bsub">${esc(L(b.sub))}</div>` : ""}
-        ${b.rows.map(([l, v]) => `<div class="lbl">${esc(L(l))}</div><div class="bv">${esc(L(v))}</div>`).join("")}
+        <dl class="brows">${b.rows.map(([l, v]) => `<dt class="lbl">${esc(L(l))}</dt><dd class="bv">${esc(L(v))}</dd>`).join("")}</dl>
         ${b.map || b.tel || b.url ? `<div class="maplinks">
           ${b.map ? `<a class="maplink" href="${b.map}" target="_blank" rel="noopener">📍 <span class="mn">${esc(what)}</span></a>` : ""}
           ${b.tel ? `<a class="maplink" href="tel:${esc(b.tel)}">📞 ${esc(b.tel)}</a>` : ""}

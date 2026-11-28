@@ -415,8 +415,11 @@ body{
 .bookcard .bw a{color:inherit}
 .bookcard .bsub{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--sora);margin:-1px 0 3px}
 .bookcard .maplink{justify-self:start;margin-top:9px}
-.bookcard .lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sora);margin-top:4px}
-.bookcard .bv{font-size:.85rem;color:var(--ink-soft)}
+/* rows: label and value side by side, hairline between rows */
+.bookcard .brows{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);margin-top:6px}
+.bookcard .brows > *{padding:7px 0;border-top:1px dashed var(--line)}
+.bookcard .lbl{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--sora);padding-top:10px;padding-right:14px}
+.bookcard .bv{font-size:.85rem;line-height:1.45;color:var(--ink)}
 
 /* flex table */
 .flexrow{display:grid;gap:3px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
