@@ -1,6 +1,8 @@
 // ============================================================
 // GIAPPONE 2027 — Itinerary data (IT / EN / ZH-Hans)
 // Impersonal voice everywhere.
+// REGOLA: ogni cosa si scrive UNA volta sola. Un record per elemento, con i testi
+// tradotti dentro come { it, en, zh }. I nomi propri restano stringhe semplici.
 // SCHELETRO: i contenuti veri vanno inseriti qui (v. AGENTS.md §3).
 // ============================================================
 
@@ -102,13 +104,9 @@ const UI = {
   }
 };
 
-// Capitoli del viaggio: { n: "1", where: "Tokyo", nights: "4 notti", vibe: "…" }
-// Array vuoti = sezione nascosta in home.
-const CHAPTERS = {
-  it: [],
-  en: [],
-  zh: [],
-};
+// Capitoli del viaggio: { n: "1", where: "Tokyo" | {it,en,zh}, nights: {it,en,zh}, vibe: {it,en,zh} }
+// Array vuoto = sezione nascosta in home.
+const CHAPTERS = [];
 
 // Helper for Google Maps links
 const gm = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
@@ -116,7 +114,7 @@ const gm = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURICo
 const P = (name, q) => [name, gm(q || name)];
 
 // ============================================================
-// DAYS — each: {num, date:{it,en,zh}, title:{}, area:{}, hotel, hotelMap,
+// DAYS — each: {num, date:{it,en,zh}, title:{}, area:{}, stay (id di un alloggio in BOOKINGS, o null),
 //   grad:[c1,c2], emoji, intro:{}, groups?, timeline:[{t, icon, title:{}, desc:{},
 //   grp?, places?, menu?, flightStatus?}], planB?, notes:{it:[],en:[],zh:[]},
 //   notesPlaces?, transport:{} }
@@ -133,8 +131,7 @@ const DAYS = [
   date: { it: "Lunedì 25 gennaio", en: "Monday 25 January", zh: "1月25日 星期一" },
   title: { it: "Arrivo", en: "Arrival", zh: "抵达" },
   area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#1F2F4F", "#C9708C"], emoji: "🛬",
   intro: NONE,
   timeline: [
@@ -149,8 +146,7 @@ const DAYS = [
   date: { it: "Martedì 26 gennaio", en: "Tuesday 26 January", zh: "1月26日 星期二" },
   title: TBD,
   area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
-  hotel: "Sapporo Garden Palace",
-  hotelMap: gm("Sapporo Garden Palace"),
+  stay: "sapporo-garden-palace",
   grad: ["#C8402B", "#E0A96D"], emoji: "⛩️",
   intro: NONE,
   timeline: [
@@ -167,8 +163,7 @@ const DAYS = [
   date: { it: "Mercoledì 27 gennaio", en: "Wednesday 27 January", zh: "1月27日 星期三" },
   title: TBD,
   area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
-  hotel: "Sapporo Garden Palace",
-  hotelMap: gm("Sapporo Garden Palace"),
+  stay: "sapporo-garden-palace",
   grad: ["#3F6C8F", "#A9C3D6"], emoji: "🏯",
   intro: NONE,
   timeline: [
@@ -183,8 +178,7 @@ const DAYS = [
   date: { it: "Giovedì 28 gennaio", en: "Thursday 28 January", zh: "1月28日 星期四" },
   title: TBD,
   area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
-  hotel: "Sapporo Garden Palace",
-  hotelMap: gm("Sapporo Garden Palace"),
+  stay: "sapporo-garden-palace",
   grad: ["#1B1D2A", "#C8402B"], emoji: "🏮",
   intro: NONE,
   timeline: [
@@ -199,8 +193,7 @@ const DAYS = [
   date: { it: "Venerdì 29 gennaio", en: "Friday 29 January", zh: "1月29日 星期五" },
   title: TBD,
   area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
-  hotel: "Sapporo Garden Palace",
-  hotelMap: gm("Sapporo Garden Palace"),
+  stay: "sapporo-garden-palace",
   grad: ["#5B7C99", "#E4D9DE"], emoji: "🗻",
   intro: NONE,
   timeline: [
@@ -215,8 +208,7 @@ const DAYS = [
   date: { it: "Sabato 30 gennaio", en: "Saturday 30 January", zh: "1月30日 星期六" },
   title: TBD,
   area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#B8924A", "#C8402B"], emoji: "♨️",
   intro: NONE,
   timeline: [
@@ -233,8 +225,7 @@ const DAYS = [
   date: { it: "Domenica 31 gennaio", en: "Sunday 31 January", zh: "1月31日 星期日" },
   title: TBD,
   area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#1F2F4F", "#3F6C8F"], emoji: "🚅",
   intro: NONE,
   timeline: [
@@ -249,8 +240,7 @@ const DAYS = [
   date: { it: "Lunedì 1 febbraio", en: "Monday 1 February", zh: "2月1日 星期一" },
   title: TBD,
   area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#C9708C", "#EBC7B4"], emoji: "🌸",
   intro: NONE,
   timeline: [
@@ -265,8 +255,7 @@ const DAYS = [
   date: { it: "Martedì 2 febbraio", en: "Tuesday 2 February", zh: "2月2日 星期二" },
   title: TBD,
   area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#2B2D42", "#B8924A"], emoji: "🍜",
   intro: NONE,
   timeline: [
@@ -281,8 +270,7 @@ const DAYS = [
   date: { it: "Mercoledì 3 febbraio", en: "Wednesday 3 February", zh: "2月3日 星期三" },
   title: { it: "Partenza", en: "Departure", zh: "启程回国" },
   area: { it: "Tokyo (NRT) → Hong Kong (HKG)", en: "Tokyo (NRT) → Hong Kong (HKG)", zh: "东京 (NRT) → 香港 (HKG)" },
-  hotel: "—",
-  hotelMap: "",
+  stay: null,
   grad: ["#1B1D2A", "#3F6C8F"], emoji: "✈️",
   intro: NONE,
   groups: { fly: { it: "✈️ Tokyo → Hong Kong · HB321", en: "✈️ Tokyo → Hong Kong · HB321", zh: "✈️ 东京 → 香港 · HB321" } },
@@ -300,89 +288,75 @@ const DAYS = [
 ];
 
 // ============================================================
-// PACKING — [{ h: "titolo gruppo", items: ["voce", …] }, …]
-// Stessi gruppi e stesso ordine nelle 3 lingue (le spunte usano gli indici).
+// PACKING — [{ h: {it,en,zh}, items: [{it,en,zh}, …] }, …]
+// Le spunte usano gli indici (gruppo, voce): aggiungere in coda.
 // ============================================================
-const PACKING = {
-  it: [],
-  en: [],
-  zh: [],
-};
+const PACKING = [];
 
 // ============================================================
-// INFO — array di stringhe per blocco. "bureaucracy" è spuntabile.
+// INFO — per blocco, un array di { it, en, zh }. "bureaucracy" è spuntabile.
 // ============================================================
-const INFO = {
-  it: { bureaucracy: [], health: [], transit: [], practical: [] },
-  en: { bureaucracy: [], health: [], transit: [], practical: [] },
-  zh: { bureaucracy: [], health: [], transit: [], practical: [] },
-};
+const INFO = { bureaucracy: [], health: [], transit: [], practical: [] };
 
 // ============================================================
-// BOOKINGS — { cat, s: "emoji", what, sub?, map?, flightStatus?, rows: [["etichetta", "valore"], …] }
+// BOOKINGS — un record per prenotazione:
+// { id?, cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?,
+//   rows: [[etichetta, valore], …] }
+// what / sub / etichetta / valore: stringa (uguale in tutte le lingue) oppure { it, en, zh }.
+// Gli alloggi hanno un `id`: i giorni li richiamano con `stay: "<id>"`.
 // ============================================================
-const BOOKING_CATS = {
-  it: [
-    { id: "alloggi",    icon: "🏨", label: "Alloggi" },
-    { id: "voli",       icon: "✈️", label: "Voli" },
-    { id: "ristoranti", icon: "🍽️", label: "Ristoranti" },
-    { id: "attivita",   icon: "🎟️", label: "Attività" },
-    { id: "trasporti",  icon: "🚆", label: "Trasporti" },
-  ],
-  en: [
-    { id: "alloggi",    icon: "🏨", label: "Stays" },
-    { id: "voli",       icon: "✈️", label: "Flights" },
-    { id: "ristoranti", icon: "🍽️", label: "Restaurants" },
-    { id: "attivita",   icon: "🎟️", label: "Activities" },
-    { id: "trasporti",  icon: "🚆", label: "Transport" },
-  ],
-  zh: [
-    { id: "alloggi",    icon: "🏨", label: "住宿" },
-    { id: "voli",       icon: "✈️", label: "航班" },
-    { id: "ristoranti", icon: "🍽️", label: "餐厅" },
-    { id: "attivita",   icon: "🎟️", label: "活动" },
-    { id: "trasporti",  icon: "🚆", label: "交通" },
-  ],
+const BOOKING_CATS = [
+  { id: "alloggi",    icon: "🏨", label: { it: "Alloggi",    en: "Stays",       zh: "住宿" } },
+  { id: "voli",       icon: "✈️", label: { it: "Voli",       en: "Flights",     zh: "航班" } },
+  { id: "ristoranti", icon: "🍽️", label: { it: "Ristoranti", en: "Restaurants", zh: "餐厅" } },
+  { id: "attivita",   icon: "🎟️", label: { it: "Attività",   en: "Activities",  zh: "活动" } },
+  { id: "trasporti",  icon: "🚆", label: { it: "Trasporti",  en: "Transport",   zh: "交通" } },
+];
+
+// Etichette ricorrenti delle righe: scritte una volta, riusate in ogni scheda.
+const LBL = {
+  stay:       { it: "Soggiorno",      en: "Stay",           zh: "住宿" },
+  checkInOut: { it: "Check-in / out", en: "Check-in / out", zh: "入住 / 退房" },
+  room:       { it: "Camera",         en: "Room",           zh: "房型" },
+  address:    { it: "Indirizzo",      en: "Address",        zh: "地址" },
+  included:   { it: "Incluso",        en: "Included",       zh: "包含" },
+  cancel:     { it: "Cancellazione",  en: "Cancellation",   zh: "取消政策" },
+  atCheckin:  { it: "Al check-in",    en: "At check-in",    zh: "入住时" },
+  status:     { it: "Stato",          en: "Status",         zh: "状态" },
+  date:       { it: "Data",           en: "Date",           zh: "日期" },
+  times:      { it: "Orari",          en: "Times",          zh: "时间" },
+  duration:   { it: "Durata",         en: "Duration",       zh: "时长" },
 };
 
-const BOOKINGS = {
-  it: [
-    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "Sapporo · Chuo-ku", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
-      ["Soggiorno", "26 → 30 gen 2027 · 4 notti"], ["Check-in / out", "dalle 15:00 / entro le 11:00"],
-      ["Camera", "Deluxe Twin · non fumatori · 2 adulti"], ["Indirizzo", "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
-      ["Incluso", "Wi-Fi gratuito"], ["Cancellazione", "Gratuita prima del 23 gen 2027; poi addebito dell'intero soggiorno"],
-      ["Al check-in", "Conferma Agoda + documento con foto intestato a chi ha prenotato; tassa di soggiorno da pagare in hotel"],
-      ["Stato", "Prenotato ✓ (Agoda)"] ] },
-    { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
-      ["Data", "Mer 3 feb 2027"], ["Orari", "15:10 → 19:50 (NRT → HKG), ore locali"], ["Durata", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
-  ],
-  en: [
-    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "Sapporo · Chuo-ku", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
-      ["Stay", "26 → 30 Jan 2027 · 4 nights"], ["Check-in / out", "from 15:00 / by 11:00"],
-      ["Room", "Deluxe Twin · non-smoking · 2 adults"], ["Address", "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
-      ["Included", "Free Wi-Fi"], ["Cancellation", "Free before 23 Jan 2027; afterwards the entire stay is charged"],
-      ["At check-in", "Agoda confirmation + photo ID in the name of the lead guest; city accommodation tax paid at the hotel"],
-      ["Status", "Booked ✓ (Agoda)"] ] },
-    { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
-      ["Date", "Wed 3 Feb 2027"], ["Times", "15:10 → 19:50 (NRT → HKG), local times"], ["Duration", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
-  ],
-  zh: [
-    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "札幌 · 中央区", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
-      ["住宿", "2027年1月26日 → 30日 · 4晚"], ["入住 / 退房", "15:00起 / 11:00前"],
-      ["房型", "豪华双床房 · 无烟 · 2位成人"], ["地址", "札幌市中央区北1条西6丁目 (Kita-1-Jo, Nishi-6, Chuo-ku)"],
-      ["包含", "免费Wi-Fi"], ["取消政策", "2027年1月23日前免费取消；之后收取全部房费"],
-      ["入住时", "Agoda确认单+与预订人姓名一致的带照片证件；住宿税在酒店支付"],
-      ["状态", "已预订 ✓ (Agoda)"] ] },
-    { cat: "voli", s: "🛫", what: "HB321 · 东京 → 香港", rows: [
-      ["日期", "2027年2月3日 星期三"], ["时间", "15:10 → 19:50 (NRT → HKG)，均为当地时间"], ["时长", "约5小时40分"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
-  ],
-};
+const BOOKINGS = [
+  // ---- ALLOGGI ----
+  { id: "sapporo-garden-palace", cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace",
+    sub: { it: "Sapporo · Chuo-ku", en: "Sapporo · Chuo-ku", zh: "札幌 · 中央区" },
+    map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702",
+    url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html",
+    rows: [
+      [LBL.stay,       { it: "26 → 30 gen 2027 · 4 notti", en: "26 → 30 Jan 2027 · 4 nights", zh: "2027年1月26日 → 30日 · 4晚" }],
+      [LBL.checkInOut, { it: "dalle 15:00 / entro le 11:00", en: "from 15:00 / by 11:00", zh: "15:00起 / 11:00前" }],
+      [LBL.room,       { it: "Deluxe Twin · non fumatori · 2 adulti", en: "Deluxe Twin · non-smoking · 2 adults", zh: "豪华双床房 · 无烟 · 2位成人" }],
+      [LBL.address,    "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
+      [LBL.included,   { it: "Wi-Fi gratuito", en: "Free Wi-Fi", zh: "免费Wi-Fi" }],
+      [LBL.cancel,     { it: "Gratuita prima del 23 gen 2027; poi addebito dell'intero soggiorno", en: "Free before 23 Jan 2027; afterwards the entire stay is charged", zh: "2027年1月23日前免费取消；之后收取全部房费" }],
+      [LBL.atCheckin,  { it: "Conferma Agoda + documento con foto intestato a chi ha prenotato; tassa di soggiorno da pagare in hotel", en: "Agoda confirmation + photo ID in the name of the lead guest; city accommodation tax paid at the hotel", zh: "Agoda确认单+与预订人姓名一致的带照片证件；住宿税在酒店支付" }],
+      [LBL.status,     { it: "Prenotato ✓ (Agoda)", en: "Booked ✓ (Agoda)", zh: "已预订 ✓ (Agoda)" }],
+    ] },
+
+  // ---- VOLI ----
+  { cat: "voli", s: "🛫", what: { it: "HB321 · Tokyo → Hong Kong", en: "HB321 · Tokyo → Hong Kong", zh: "HB321 · 东京 → 香港" },
+    flightStatus: "https://www.flightradar24.com/data/flights/hb321",
+    rows: [
+      [LBL.date,     { it: "Mer 3 feb 2027", en: "Wed 3 Feb 2027", zh: "2027年2月3日 星期三" }],
+      [LBL.times,    { it: "15:10 → 19:50 (NRT → HKG), ore locali", en: "15:10 → 19:50 (NRT → HKG), local times", zh: "15:10 → 19:50 (NRT → HKG)，均为当地时间" }],
+      [LBL.duration, { it: "~5h40", en: "~5h40", zh: "约5小时40分" }],
+    ] },
+];
 
 // ============================================================
-// FLEX — [["cosa", "giorno", "recupero"], …]. Vuoto = sezione nascosta.
+// FLEX — [{ what: {it,en,zh}, day: {it,en,zh}, recovery: {it,en,zh} }, …]
+// Vuoto = sezione nascosta.
 // ============================================================
-const FLEX = {
-  it: [],
-  en: [],
-  zh: [],
-};
+const FLEX = [];

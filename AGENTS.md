@@ -15,6 +15,7 @@ Sito statico **senza backend e senza build step** per un itinerario di viaggio i
 1. **Nessuna dipendenza, nessun bundler, nessun framework.** Solo file statici: aprire `index.html` deve bastare.
 2. **Tono impersonale in TUTTE le lingue.** IT: infinito ("Andare a Kyoto", "Prenotare in anticipo"), mai imperativo diretto ("Andate", "Prenota"). EN: frasi sostantivate ("Transfer to Kyoto", "Breakfast at the hotel"), evitare l'imperativo rivolto al lettore. ZH: forma standard impersonale (前往京都).
 3. **Ogni contenuto esiste nelle 3 lingue.** Non aggiungere mai testo in una lingua sola: la UI mostrerebbe `undefined`.
+   **E ogni cosa si scrive una volta sola**: un record per elemento, con i testi tradotti dentro come `{ it, en, zh }`. Mai liste parallele per lingua, mai ricopiare il nome di un alloggio nei giorni (v. §3).
 4. **Niente dati personali.** Il sito è pubblico: mai numeri di prenotazione, nomi e cognomi, ID cliente, dati di pagamento, numeri di documento, email o telefoni privati, né PDF di conferma nel repo. Vanno bene i dati della struttura (nome, indirizzo, telefono dell'hotel) e quelli del viaggio (date, orari, numeri di volo).
 5. **Mobile-first**: il sito viene usato su telefono, in viaggio, spesso offline.
 
@@ -40,7 +41,7 @@ AGENTS.md           Questo file.
 
 ## 3. Modello dati (`js/data.js`)
 
-Tutte le strutture sono `const` globali caricate prima di `app.js`. Ogni stringa visibile è un oggetto `{ it, en, zh }` (eccetto i campi tecnici).
+Tutte le strutture sono `const` globali caricate prima di `app.js`. Ogni testo visibile è un oggetto `{ it, en, zh }`; fanno eccezione i campi tecnici e i **nomi propri**, che sono stringhe semplici valide in tutte le lingue. In `app.js` l'helper `L(x)` accetta entrambe le forme (stringa → com'è, oggetto → lingua corrente) per tutte le strutture del §3.3.
 
 ### 3.0 `TRIP` — dati generali
 ```js
@@ -60,8 +61,8 @@ Tutte le strutture sono `const` globali caricate prima di `app.js`. Ogni stringa
   date:  { it, en, zh },                    // "Giovedì 28 gennaio"
   title: { it, en, zh },
   area:  { it, en, zh },                    // sottotitolo geografico (vuoto → nascosto)
-  hotel: "Hotel Esempio Kyoto",             // stringa unica (nome proprio) — "—" se nessuno
-  hotelMap: gm("Hotel Esempio Kyoto"),
+  stay: "sapporo-garden-palace",            // `id` di un alloggio in BOOKINGS; null se nessuno.
+                                            // Nome, link mappa e chip "Check-out" del giorno dopo derivano da lì.
   grad: ["#3F6C8F", "#A9C3D6"],             // gradiente copertina [da, a]
   emoji: "🏯",
   intro: { it, en, zh },                    // 1-2 frasi sotto l'hero (vuoto → nascosto)
@@ -89,12 +90,12 @@ Usare query **specifiche e stabili** ("Ichiran Shibuya Tokyo", non "Ichiran").
 Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote). Sostituirli man mano con contenuti veri.
 
 ### 3.3 Altre strutture
-- `PACKING[lang]` → `[{ h: "titolo gruppo", items: ["voce", …] }, …]`.
+- `PACKING` → `[{ h: {it,en,zh}, items: [{it,en,zh}, …] }, …]`.
   ⚠️ Le spunte sono salvate in localStorage con chiave `jp_pk_<gruppo>_<indice>`: **riordinare o inserire voci in mezzo** invalida le spunte già fatte dall'utente (accettabile, ma saperlo).
-- `BOOKINGS[lang]` → `[{ cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [["etichetta","valore"], …] }, …]`; `cat` è un `id` di `BOOKING_CATS[lang]` (alloggi, voli, ristoranti, attivita, trasporti). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Niente dati personali (v. §1, regola 4).
-- `INFO[lang]` → `{ bureaucracy: [...], health: [...], transit: [...], practical: [...] }`. `bureaucracy` è una checklist spuntabile (chiavi `jp_bur_<indice>`).
-- `FLEX[lang]` → `[["cosa", "giorno", "recupero"], …]`.
-- `CHAPTERS[lang]` → `[{ n, where, nights, vibe }, …]`.
+- `BOOKINGS` → `[{ id?, cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [[etichetta, valore], …] }, …]`. `what`, `sub`, etichetta e valore sono stringa o `{it,en,zh}`. `cat` è un `id` di `BOOKING_CATS` (alloggi, voli, ristoranti, attivita, trasporti). `id` serve agli alloggi: è ciò che i giorni mettono in `stay` (un id inesistente fa fallire il rendering, apposta). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Per le etichette ricorrenti delle righe usare `LBL` (`LBL.stay`, `LBL.checkInOut`, `LBL.status`, …) e aggiungerne lì di nuove invece di riscriverle. Niente dati personali (v. §1, regola 4).
+- `INFO` → `{ bureaucracy: [{it,en,zh}, …], health: […], transit: […], practical: […] }`. `bureaucracy` è una checklist spuntabile (chiavi `jp_bur_<indice>`).
+- `FLEX` → `[{ what: {it,en,zh}, day: {it,en,zh}, recovery: {it,en,zh} }, …]`.
+- `CHAPTERS` → `[{ n, where, nights, vibe }, …]` (testi: stringa o `{it,en,zh}`).
 
 ---
 
@@ -106,9 +107,11 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 
 **Aggiungere un giorno** → nuovo oggetto in `DAYS` con `num` progressivo. Home e frecce prev/next si aggiornano da sole.
 
-**Aggiungere una voce alla valigia** → appenderla in coda al gruppo giusto in **tutte e 3** le versioni di `PACKING` (v. avvertenza localStorage sopra).
+**Aggiungere una voce alla valigia** → appendere un `{ it, en, zh }` in coda agli `items` del gruppo giusto in `PACKING` (v. avvertenza localStorage sopra).
 
-**Aggiungere una lingua** → (1) nuova chiave in `UI`, `DAYS[*].{date,title,area,intro,timeline[*].{title,desc},planB,notes,transport}`, `TRIP.name`, `PACKING`, `INFO`, `BOOKINGS`, `BOOKING_CATS`, `FLEX`, `CHAPTERS`; (2) in `app.js` aggiungere il codice lingua a `LANGS` e l'etichetta del bottone in `langSwitcherHTML()`; (3) estendere `tools/smoke.js` (array `langs`).
+**Aggiungere un alloggio** → nuovo record in `BOOKINGS` con `cat: "alloggi"` e un `id`; poi `stay: "<id>"` nei giorni in cui ci si dorme (il giorno del check-out NON lo ha: il chip di check-out compare da solo). Aggiungere a mano le tappe di check-in/check-out nelle timeline.
+
+**Aggiungere una lingua** → (1) nuova chiave in `UI` e in ogni oggetto `{ it, en, zh }` di `data.js` (`TRIP.name`, `DAYS`, `PACKING`, `INFO`, `BOOKINGS`, `BOOKING_CATS`, `LBL`, `FLEX`, `CHAPTERS`, `TBD`, `NONE`); (2) in `app.js` aggiungere il codice lingua a `LANGS` e l'etichetta del bottone in `langSwitcherHTML()`; (3) estendere `tools/smoke.js` (array `langs`).
 
 **Aggiungere una pagina** → in `app.js`: nuova funzione `xxxPage()`, nuovo ramo nel `render()`, nuova voce nella bottom nav in `index.html` (con `data-route`) e relative etichette in `UI`.
 

@@ -22,6 +22,18 @@
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // Localized text: a plain string is the same in every language (proper names),
+  // an object is { it, en, zh }.
+  const L = (x) => (typeof x === "string" ? x : x[lang]);
+
+  // The lodging a day sleeps in: a BOOKINGS record referenced by id (or null).
+  function stayOf(d) {
+    if (!d || !d.stay) return null;
+    const b = BOOKINGS.find((x) => x.id === d.stay);
+    if (!b) throw new Error("Day " + d.num + ": unknown stay id '" + d.stay + "'");
+    return b;
+  }
+
   const dayLabel = (n) => (lang === "zh" ? "第" + n + "天" : t().day + " " + n);
   const emptyNote = () => `<div class="empty">${esc(t().empty)}</div>`;
 
@@ -60,7 +72,7 @@
         const done = localStorage.getItem(key) === "1";
         return `<label class="${done ? "done" : ""}">
           <input type="checkbox" data-key="${key}" ${done ? "checked" : ""}>
-          <span>${esc(it)}</span>
+          <span>${esc(L(it))}</span>
         </label>`;
       }).join("")}
     </div>`;
@@ -72,8 +84,8 @@
 
   // ---------- pages ----------
   function homePage() {
-    const ch = CHAPTERS[lang];
-    const flex = FLEX[lang];
+    const ch = CHAPTERS;
+    const flex = FLEX;
     return `
     <div class="wrap">
       <div class="hero">
@@ -94,8 +106,8 @@
             <div class="chapter">
               <div class="n">${esc(c.n)}</div>
               <div>
-                <div class="t">${esc(c.where)} <span class="nights">· ${esc(c.nights)}</span></div>
-                <div class="s">${esc(c.vibe)}</div>
+                <div class="t">${esc(L(c.where))} <span class="nights">· ${esc(L(c.nights))}</span></div>
+                <div class="s">${esc(L(c.vibe))}</div>
               </div>
             </div>`).join("")}
         </div>
@@ -114,7 +126,8 @@
         <h2>${esc(t().days)}</h2>
         <div class="daylist">
           ${DAYS.map((d) => {
-            const sub = [d.area[lang], d.hotel !== "—" ? d.hotel : ""].filter(Boolean).map(esc).join(" · ");
+            const st = stayOf(d);
+            const sub = [d.area[lang], st ? L(st.what) : ""].filter(Boolean).map(esc).join(" · ");
             return `
             <a class="daycard" href="#/day/${d.num}">
               <div class="cover" style="${coverStyle(d)}">
@@ -137,8 +150,8 @@
         <div class="card">
           ${flex.map((r) => `
             <div class="flexrow">
-              <div class="fw">${esc(r[0])} <span class="fg">${esc(r[1])}</span></div>
-              <div class="fr2">${esc(t().recovery)}: ${esc(r[2])}</div>
+              <div class="fw">${esc(L(r.what))} <span class="fg">${esc(L(r.day))}</span></div>
+              <div class="fr2">${esc(t().recovery)}: ${esc(L(r.recovery))}</div>
             </div>`).join("")}
           <div class="smallnote">${esc(t().flexNote)}</div>
         </div>
@@ -158,7 +171,9 @@
     const next = DAYS.find((x) => x.num === n + 1);
 
     // Check-out: leaving the previous hotel today (it differs from where we sleep tonight).
-    const checkout = prev && prev.hotel !== "—" && prev.hotel !== d.hotel ? prev.hotel : null;
+    const stay = stayOf(d);
+    const prevStay = stayOf(prev);
+    const checkout = prevStay && prevStay !== stay ? L(prevStay.what) : null;
     const kicker = [d.date[lang], d.area[lang]].filter(Boolean).map(esc).join(" · ");
 
     return `
@@ -169,7 +184,7 @@
           <h1>${d.emoji} ${dayLabel(d.num)} — ${esc(d.title[lang])}</h1>
           <div class="stays">
             ${checkout ? `<span class="stay checkout">🧳 ${esc(t().checkout)}: ${esc(checkout)}</span>` : ""}
-            ${d.hotel !== "—" ? `<a class="stay" href="${d.hotelMap}" target="_blank" rel="noopener">🛏️ ${esc(t().stay)}: ${esc(d.hotel)}</a>` : ""}
+            ${stay ? `<a class="stay" href="${stay.map || "#/bookings"}"${stay.map ? ' target="_blank" rel="noopener"' : ""}>🛏️ ${esc(t().stay)}: ${esc(L(stay.what))}</a>` : ""}
           </div>
         </div>
       </div>
@@ -232,42 +247,42 @@
   }
 
   function packingPage() {
-    const groups = PACKING[lang];
+    const groups = PACKING;
     return `
     <div class="wrap">
       <div class="hero"><h1>🎒 <span class="accent">${esc(t().packingTitle)}</span></h1></div>
       ${groups.length ? groups.map((g, gi) => `
         <div class="packgroup">
-          <h3>${esc(g.h)}</h3>
+          <h3>${esc(L(g.h))}</h3>
           ${checklistHTML(g.items, (ii) => `${NS}pk_${gi}_${ii}`)}
         </div>`).join("") + `<footer>✔︎ = ${esc(t().saved)}</footer>` : emptyNote()}
     </div>`;
   }
 
   function bookingsPage() {
-    const all = BOOKINGS[lang];
-    const card = (b) => `
+    const all = BOOKINGS;
+    const card = (b) => { const what = L(b.what); return `
       <div class="card bookcard">
-        ${b.img ? `<img class="bphoto" src="${esc(b.img)}" alt="${esc(b.what)}" loading="lazy">` : ""}
-        <div class="bw"><span>${b.s}</span> <span>${b.map ? `<a href="${b.map}" target="_blank" rel="noopener">${esc(b.what)}</a>` : esc(b.what)}</span></div>
-        ${b.sub ? `<div class="bsub">${esc(b.sub)}</div>` : ""}
-        ${b.rows.map(([l, v]) => `<div class="lbl">${esc(l)}</div><div class="bv">${esc(v)}</div>`).join("")}
+        ${b.img ? `<img class="bphoto" src="${esc(b.img)}" alt="${esc(what)}" loading="lazy">` : ""}
+        <div class="bw"><span>${b.s}</span> <span>${b.map ? `<a href="${b.map}" target="_blank" rel="noopener">${esc(what)}</a>` : esc(what)}</span></div>
+        ${b.sub ? `<div class="bsub">${esc(L(b.sub))}</div>` : ""}
+        ${b.rows.map(([l, v]) => `<div class="lbl">${esc(L(l))}</div><div class="bv">${esc(L(v))}</div>`).join("")}
         ${b.map || b.tel || b.url ? `<div class="maplinks">
-          ${b.map ? `<a class="maplink" href="${b.map}" target="_blank" rel="noopener">📍 <span class="mn">${esc(b.what)}</span></a>` : ""}
+          ${b.map ? `<a class="maplink" href="${b.map}" target="_blank" rel="noopener">📍 <span class="mn">${esc(what)}</span></a>` : ""}
           ${b.tel ? `<a class="maplink" href="tel:${esc(b.tel)}">📞 ${esc(b.tel)}</a>` : ""}
           ${b.url ? `<a class="maplink" href="${esc(b.url)}" target="_blank" rel="noopener">🔗 ${esc(t().bookingPage)}</a>` : ""}
         </div>` : ""}
         ${b.flightStatus ? `<a class="maplink" href="${b.flightStatus}" target="_blank" rel="noopener">🔴 ${esc(t().flightStatus)}</a>` : ""}
-      </div>`;
+      </div>`; };
     return `
     <div class="wrap">
       <div class="hero"><h1>📋 <span class="accent">${esc(t().bookings)}</span></h1></div>
-      ${all.length ? BOOKING_CATS[lang].map((c) => {
+      ${all.length ? BOOKING_CATS.map((c) => {
         const items = all.filter((b) => b.cat === c.id);
         if (!items.length) return "";
         return `
         <div class="section">
-          <h2>${c.icon} ${esc(c.label)}</h2>
+          <h2>${c.icon} ${esc(L(c.label))}</h2>
           <div class="daylist">${items.map(card).join("")}</div>
         </div>`;
       }).join("") : emptyNote()}
@@ -275,11 +290,11 @@
   }
 
   function infoPage() {
-    const inf = INFO[lang];
+    const inf = INFO;
     const block = (title, icon, arr) => arr.length ? `
       <div class="infogroup">
         <h3>${icon} ${esc(title)}</h3>
-        <ul class="plainlist">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <ul class="plainlist">${arr.map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>
       </div>` : "";
     const checkBlock = (title, icon, arr, prefix) => arr.length ? `
       <div class="infogroup">
