@@ -334,6 +334,9 @@ body{
 
 /* bookings table (cards on mobile) */
 .bookcard{display:grid;gap:4px}
+.bookcard .bphoto{display:block;width:calc(100% + 32px);max-width:none;margin:-16px -16px 10px;aspect-ratio:16/10;object-fit:cover;border-radius:9px 9px 0 0}
+.bookcard .maplinks{margin-top:9px}
+.bookcard .maplinks .maplink{margin-top:0}
 .bookcard .bw{font-weight:700;display:flex;gap:8px;align-items:baseline}
 .bookcard .bw a{color:inherit}
 .bookcard .bsub{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--sora);margin:-1px 0 3px}

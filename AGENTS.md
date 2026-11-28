@@ -15,7 +15,7 @@ Sito statico **senza backend e senza build step** per un itinerario di viaggio i
 1. **Nessuna dipendenza, nessun bundler, nessun framework.** Solo file statici: aprire `index.html` deve bastare.
 2. **Tono impersonale in TUTTE le lingue.** IT: infinito ("Andare a Kyoto", "Prenotare in anticipo"), mai imperativo diretto ("Andate", "Prenota"). EN: frasi sostantivate ("Transfer to Kyoto", "Breakfast at the hotel"), evitare l'imperativo rivolto al lettore. ZH: forma standard impersonale (前往京都).
 3. **Ogni contenuto esiste nelle 3 lingue.** Non aggiungere mai testo in una lingua sola: la UI mostrerebbe `undefined`.
-4. **Niente foto scaricate da internet** (copyright/link morti). Solo gradienti CSS + eventuali foto personali dell'utente in `img/`.
+4. **Niente foto scaricate da internet** (copyright/link morti). Solo gradienti CSS + eventuali foto personali dell'utente in `img/`. Eccezione decisa dal proprietario: le foto delle stanze fornite da lui per le schede prenotazione (es. `img/sapporo-garden-palace.webp`).
 5. **Mobile-first**: il sito viene usato su telefono, in viaggio, spesso offline.
 
 ---
@@ -91,7 +91,7 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 ### 3.3 Altre strutture
 - `PACKING[lang]` → `[{ h: "titolo gruppo", items: ["voce", …] }, …]`.
   ⚠️ Le spunte sono salvate in localStorage con chiave `jp_pk_<gruppo>_<indice>`: **riordinare o inserire voci in mezzo** invalida le spunte già fatte dall'utente (accettabile, ma saperlo).
-- `BOOKINGS[lang]` → `[{ cat, s: "emoji", what, sub?, map?, flightStatus?, rows: [["etichetta","valore"], …] }, …]`; `cat` è un `id` di `BOOKING_CATS[lang]` (alloggi, voli, ristoranti, attivita, trasporti).
+- `BOOKINGS[lang]` → `[{ cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [["etichetta","valore"], …] }, …]`; `cat` è un `id` di `BOOKING_CATS[lang]` (alloggi, voli, ristoranti, attivita, trasporti). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Non pubblicare numeri di prenotazione, nomi o dati di pagamento: il sito è pubblico.
 - `INFO[lang]` → `{ bureaucracy: [...], health: [...], transit: [...], practical: [...] }`. `bureaucracy` è una checklist spuntabile (chiavi `jp_bur_<indice>`).
 - `FLEX[lang]` → `[["cosa", "giorno", "recupero"], …]`.
 - `CHAPTERS[lang]` → `[{ n, where, nights, vibe }, …]`.

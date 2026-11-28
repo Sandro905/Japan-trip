@@ -248,10 +248,15 @@
     const all = BOOKINGS[lang];
     const card = (b) => `
       <div class="card bookcard">
+        ${b.img ? `<img class="bphoto" src="${esc(b.img)}" alt="${esc(b.what)}" loading="lazy">` : ""}
         <div class="bw"><span>${b.s}</span> <span>${b.map ? `<a href="${b.map}" target="_blank" rel="noopener">${esc(b.what)}</a>` : esc(b.what)}</span></div>
         ${b.sub ? `<div class="bsub">${esc(b.sub)}</div>` : ""}
         ${b.rows.map(([l, v]) => `<div class="lbl">${esc(l)}</div><div class="bv">${esc(v)}</div>`).join("")}
-        ${b.map ? `<a class="maplink" href="${b.map}" target="_blank" rel="noopener">📍 <span class="mn">${esc(b.what)}</span></a>` : ""}
+        ${b.map || b.tel || b.url ? `<div class="maplinks">
+          ${b.map ? `<a class="maplink" href="${b.map}" target="_blank" rel="noopener">📍 <span class="mn">${esc(b.what)}</span></a>` : ""}
+          ${b.tel ? `<a class="maplink" href="tel:${esc(b.tel)}">📞 ${esc(b.tel)}</a>` : ""}
+          ${b.url ? `<a class="maplink" href="${esc(b.url)}" target="_blank" rel="noopener">🔗 ${esc(t().bookingPage)}</a>` : ""}
+        </div>` : ""}
         ${b.flightStatus ? `<a class="maplink" href="${b.flightStatus}" target="_blank" rel="noopener">🔴 ${esc(t().flightStatus)}</a>` : ""}
       </div>`;
     return `

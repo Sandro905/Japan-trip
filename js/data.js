@@ -40,6 +40,7 @@ const UI = {
     langName: "Italiano",
     backHome: "Tutti i giorni",
     prevDay: "Precedente", nextDay: "Successivo",
+    bookingPage: "Pagina dell'hotel",
     empty: "Ancora da compilare.",
     saved: "spuntato e salvato sul telefono",
   },
@@ -67,6 +68,7 @@ const UI = {
     langName: "English",
     backHome: "All days",
     prevDay: "Previous", nextDay: "Next",
+    bookingPage: "Hotel page",
     empty: "Still to be filled in.",
     saved: "ticked and saved on this phone",
   },
@@ -94,6 +96,7 @@ const UI = {
     langName: "简体中文",
     backHome: "全部行程",
     prevDay: "上一天", nextDay: "下一天",
+    bookingPage: "酒店页面",
     empty: "待补充。",
     saved: "已勾选并保存在本机",
   }
@@ -145,13 +148,15 @@ const DAYS = [
   num: 2,
   date: { it: "Martedì 26 gennaio", en: "Tuesday 26 January", zh: "1月26日 星期二" },
   title: TBD,
-  area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
+  hotel: "Sapporo Garden Palace",
+  hotelMap: gm("Sapporo Garden Palace"),
   grad: ["#C8402B", "#E0A96D"], emoji: "⛩️",
   intro: NONE,
   timeline: [
-    { t: "—", icon: "🗓️", title: TBD, desc: NONE },
+    { t: "15:00", icon: "🏨", title: { it: "Check-in · Sapporo Garden Palace", en: "Check-in · Sapporo Garden Palace", zh: "入住 · Sapporo Garden Palace" },
+      desc: { it: "Check-in dalle 15:00. Camera Deluxe Twin non fumatori, 4 notti. Tenere a portata la conferma Agoda e un documento con foto; la tassa di soggiorno si paga in hotel.", en: "Check-in from 15:00. Deluxe Twin non-smoking room, 4 nights. Agoda confirmation and photo ID at hand; the city accommodation tax is paid at the hotel.", zh: "15:00起办理入住。豪华双床无烟房，共4晚。备好Agoda确认单和带照片的证件；住宿税在酒店支付。" },
+      places: [P("Sapporo Garden Palace")] },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -161,9 +166,9 @@ const DAYS = [
   num: 3,
   date: { it: "Mercoledì 27 gennaio", en: "Wednesday 27 January", zh: "1月27日 星期三" },
   title: TBD,
-  area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
+  hotel: "Sapporo Garden Palace",
+  hotelMap: gm("Sapporo Garden Palace"),
   grad: ["#3F6C8F", "#A9C3D6"], emoji: "🏯",
   intro: NONE,
   timeline: [
@@ -177,9 +182,9 @@ const DAYS = [
   num: 4,
   date: { it: "Giovedì 28 gennaio", en: "Thursday 28 January", zh: "1月28日 星期四" },
   title: TBD,
-  area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
+  hotel: "Sapporo Garden Palace",
+  hotelMap: gm("Sapporo Garden Palace"),
   grad: ["#1B1D2A", "#C8402B"], emoji: "🏮",
   intro: NONE,
   timeline: [
@@ -193,9 +198,9 @@ const DAYS = [
   num: 5,
   date: { it: "Venerdì 29 gennaio", en: "Friday 29 January", zh: "1月29日 星期五" },
   title: TBD,
-  area: NONE,
-  hotel: "—",
-  hotelMap: "",
+  area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
+  hotel: "Sapporo Garden Palace",
+  hotelMap: gm("Sapporo Garden Palace"),
   grad: ["#5B7C99", "#E4D9DE"], emoji: "🗻",
   intro: NONE,
   timeline: [
@@ -215,7 +220,9 @@ const DAYS = [
   grad: ["#B8924A", "#C8402B"], emoji: "♨️",
   intro: NONE,
   timeline: [
-    { t: "—", icon: "🗓️", title: TBD, desc: NONE },
+    { t: "11:00", icon: "🧳", title: { it: "Check-out · Sapporo Garden Palace", en: "Check-out · Sapporo Garden Palace", zh: "退房 · Sapporo Garden Palace" },
+      desc: { it: "Check-out entro le 11:00.", en: "Check-out by 11:00.", zh: "11:00前退房。" },
+      places: [P("Sapporo Garden Palace")] },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -340,14 +347,32 @@ const BOOKING_CATS = {
 
 const BOOKINGS = {
   it: [
+    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "Sapporo · Chuo-ku", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
+      ["Soggiorno", "26 → 30 gen 2027 · 4 notti"], ["Check-in / out", "dalle 15:00 / entro le 11:00"],
+      ["Camera", "Deluxe Twin · non fumatori · 2 adulti"], ["Indirizzo", "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
+      ["Incluso", "Wi-Fi gratuito"], ["Cancellazione", "Gratuita prima del 23 gen 2027; poi addebito dell'intero soggiorno"],
+      ["Al check-in", "Conferma Agoda + documento con foto intestato a chi ha prenotato; tassa di soggiorno da pagare in hotel"],
+      ["Stato", "Prenotato ✓ (Agoda)"] ] },
     { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
       ["Data", "Mer 3 feb 2027"], ["Orari", "15:10 → 19:50 (NRT → HKG), ore locali"], ["Durata", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
   ],
   en: [
+    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "Sapporo · Chuo-ku", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
+      ["Stay", "26 → 30 Jan 2027 · 4 nights"], ["Check-in / out", "from 15:00 / by 11:00"],
+      ["Room", "Deluxe Twin · non-smoking · 2 adults"], ["Address", "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
+      ["Included", "Free Wi-Fi"], ["Cancellation", "Free before 23 Jan 2027; afterwards the entire stay is charged"],
+      ["At check-in", "Agoda confirmation + photo ID in the name of the lead guest; city accommodation tax paid at the hotel"],
+      ["Status", "Booked ✓ (Agoda)"] ] },
     { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
       ["Date", "Wed 3 Feb 2027"], ["Times", "15:10 → 19:50 (NRT → HKG), local times"], ["Duration", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
   ],
   zh: [
+    { cat: "alloggi", s: "🏨", what: "Sapporo Garden Palace", sub: "札幌 · 中央区", map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702", url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html", rows: [
+      ["住宿", "2027年1月26日 → 30日 · 4晚"], ["入住 / 退房", "15:00起 / 11:00前"],
+      ["房型", "豪华双床房 · 无烟 · 2位成人"], ["地址", "札幌市中央区北1条西6丁目 (Kita-1-Jo, Nishi-6, Chuo-ku)"],
+      ["包含", "免费Wi-Fi"], ["取消政策", "2027年1月23日前免费取消；之后收取全部房费"],
+      ["入住时", "Agoda确认单+与预订人姓名一致的带照片证件；住宿税在酒店支付"],
+      ["状态", "已预订 ✓ (Agoda)"] ] },
     { cat: "voli", s: "🛫", what: "HB321 · 东京 → 香港", rows: [
       ["日期", "2027年2月3日 星期三"], ["时间", "15:10 → 19:50 (NRT → HKG)，均为当地时间"], ["时长", "约5小时40分"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
   ],
