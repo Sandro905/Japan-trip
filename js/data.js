@@ -288,13 +288,17 @@ const DAYS = [
 ];
 
 // ============================================================
-// PACKING — [{ h: {it,en,zh}, items: [{it,en,zh}, …] }, …]
-// Le spunte usano gli indici (gruppo, voce): aggiungere in coda.
+// PACKING — [{ h: {it,en,zh}, items: [{ id, it, en, zh }, …] }, …]
+// La spunta di ogni voce è salvata col suo `id` (minuscole, cifre, trattini; unico in
+// tutta la valigia): le voci si possono riordinare, spostare di gruppo o inserire in
+// mezzo senza perdere le spunte. NON cambiare un id dopo la pubblicazione.
+// Esempio: { id: "adattatore", it: "Adattatore di corrente", en: "Power adapter", zh: "电源转换插头" }
 // ============================================================
 const PACKING = [];
 
 // ============================================================
-// INFO — per blocco, un array di { it, en, zh }. "bureaucracy" è spuntabile.
+// INFO — per blocco, un array di { it, en, zh }.
+// "bureaucracy" è spuntabile: lì ogni voce ha anche un `id`, come nella valigia.
 // ============================================================
 const INFO = { bureaucracy: [], health: [], transit: [], practical: [] };
 

@@ -65,10 +65,16 @@
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   }
 
-  function checklistHTML(items, keyOf) {
+  // Ticks are stored per item id ("jp_<prefix>_<id>"), never per position:
+  // items can be reordered, inserted or removed without shifting the saved ticks.
+  // `seen` collects the ids of one whole list so duplicates fail loudly.
+  function checklistHTML(items, prefix, seen) {
     return `<div class="checklist">
-      ${items.map((it, i) => {
-        const key = keyOf(i);
+      ${items.map((it) => {
+        if (!it.id || !/^[a-z0-9-]+$/.test(it.id)) throw new Error("Checklist '" + prefix + "': item without a valid id (" + L(it) + ")");
+        if (seen.has(it.id)) throw new Error("Checklist '" + prefix + "': duplicate id '" + it.id + "'");
+        seen.add(it.id);
+        const key = `${NS}${prefix}_${it.id}`;
         const done = localStorage.getItem(key) === "1";
         return `<label class="${done ? "done" : ""}">
           <input type="checkbox" data-key="${key}" ${done ? "checked" : ""}>
@@ -248,13 +254,14 @@
 
   function packingPage() {
     const groups = PACKING;
+    const seen = new Set();
     return `
     <div class="wrap">
       <div class="hero"><h1>🎒 <span class="accent">${esc(t().packingTitle)}</span></h1></div>
-      ${groups.length ? groups.map((g, gi) => `
+      ${groups.length ? groups.map((g) => `
         <div class="packgroup">
           <h3>${esc(L(g.h))}</h3>
-          ${checklistHTML(g.items, (ii) => `${NS}pk_${gi}_${ii}`)}
+          ${checklistHTML(g.items, "pk", seen)}
         </div>`).join("") + `<footer>✔︎ = ${esc(t().saved)}</footer>` : emptyNote()}
     </div>`;
   }
@@ -299,7 +306,7 @@
     const checkBlock = (title, icon, arr, prefix) => arr.length ? `
       <div class="infogroup">
         <h3>${icon} ${esc(title)}</h3>
-        ${checklistHTML(arr, (i) => `${NS}${prefix}_${i}`)}
+        ${checklistHTML(arr, prefix, new Set())}
       </div>` : "";
     const body =
       checkBlock(t().bureaucracy, "🛂", inf.bureaucracy, "bur") +

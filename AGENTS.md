@@ -90,10 +90,10 @@ Usare query **specifiche e stabili** ("Ichiran Shibuya Tokyo", non "Ichiran").
 Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote). Sostituirli man mano con contenuti veri.
 
 ### 3.3 Altre strutture
-- `PACKING` → `[{ h: {it,en,zh}, items: [{it,en,zh}, …] }, …]`.
-  ⚠️ Le spunte sono salvate in localStorage con chiave `jp_pk_<gruppo>_<indice>`: **riordinare o inserire voci in mezzo** invalida le spunte già fatte dall'utente (accettabile, ma saperlo).
+- `PACKING` → `[{ h: {it,en,zh}, items: [{ id, it, en, zh }, …] }, …]`.
+  Le spunte sono salvate in localStorage con chiave `jp_pk_<id>`: l'`id` è una parola stabile scelta per la voce (minuscole, cifre, trattini; unica in tutta la valigia). Riordinare, inserire in mezzo o spostare di gruppo non tocca le spunte già fatte. ⚠️ Non cambiare né riusare un `id` dopo la pubblicazione: la spunta è legata a quello. Id mancante o duplicato → il rendering fallisce (e lo smoke test con lui).
 - `BOOKINGS` → `[{ id?, cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [[etichetta, valore], …] }, …]`. `what`, `sub`, etichetta e valore sono stringa o `{it,en,zh}`. `cat` è un `id` di `BOOKING_CATS` (alloggi, voli, ristoranti, attivita, trasporti). `id` serve agli alloggi: è ciò che i giorni mettono in `stay` (un id inesistente fa fallire il rendering, apposta). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Per le etichette ricorrenti delle righe usare `LBL` (`LBL.stay`, `LBL.checkInOut`, `LBL.status`, …) e aggiungerne lì di nuove invece di riscriverle. Niente dati personali (v. §1, regola 4).
-- `INFO` → `{ bureaucracy: [{it,en,zh}, …], health: […], transit: […], practical: […] }`. `bureaucracy` è una checklist spuntabile (chiavi `jp_bur_<indice>`).
+- `INFO` → `{ bureaucracy: [{it,en,zh}, …], health: […], transit: […], practical: […] }`. `bureaucracy` è una checklist spuntabile: le sue voci hanno un `id` come quelle della valigia (chiavi `jp_bur_<id>`).
 - `FLEX` → `[{ what: {it,en,zh}, day: {it,en,zh}, recovery: {it,en,zh} }, …]`.
 - `CHAPTERS` → `[{ n, where, nights, vibe }, …]` (testi: stringa o `{it,en,zh}`).
 
@@ -107,7 +107,7 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 
 **Aggiungere un giorno** → nuovo oggetto in `DAYS` con `num` progressivo. Home e frecce prev/next si aggiornano da sole.
 
-**Aggiungere una voce alla valigia** → appendere un `{ it, en, zh }` in coda agli `items` del gruppo giusto in `PACKING` (v. avvertenza localStorage sopra).
+**Aggiungere una voce alla valigia** → aggiungere un `{ id, it, en, zh }` agli `items` del gruppo giusto in `PACKING`, in qualsiasi posizione, con un `id` nuovo.
 
 **Aggiungere un alloggio** → nuovo record in `BOOKINGS` con `cat: "alloggi"` e un `id`; poi `stay: "<id>"` nei giorni in cui ci si dorme (il giorno del check-out NON lo ha: il chip di check-out compare da solo). Aggiungere a mano le tappe di check-in/check-out nelle timeline.
 
