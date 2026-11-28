@@ -266,7 +266,7 @@
         <div class="packgroup">
           <h3>${esc(L(g.h))}</h3>
           ${checklistHTML(g.items, "pk", seen)}
-        </div>`).join("") + `<footer>✔︎ = ${esc(t().saved)}</footer>` : emptyNote()}
+        </div>`).join("") + `<footer><span lang="ja">済</span> = ${esc(t().saved)}</footer>` : emptyNote()}
     </div>`;
   }
 

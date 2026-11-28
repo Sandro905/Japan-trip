@@ -335,8 +335,28 @@ body{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);
   padding:10px 12px;font-size:.88rem;cursor:pointer;
 }
-.checklist input{margin-top:4px;accent-color:var(--shu);min-width:16px;height:16px}
-.checklist label.done{opacity:.45;text-decoration:line-through}
+/* the tick is a hanko: an empty box that gets stamped 済 ("done") in vermilion */
+.checklist input{
+  -webkit-appearance:none;appearance:none;flex:none;
+  width:24px;height:24px;margin:0;cursor:pointer;
+  display:grid;place-items:center;
+  border:1.5px solid var(--line);border-radius:5px;background:var(--bg);
+  transition:transform .18s ease,border-color .18s ease;
+}
+.checklist input::after{
+  content:"済";
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:800;font-size:.86rem;line-height:1;color:var(--shu);
+  opacity:0;transform:scale(1.7);
+  transition:opacity .12s ease,transform .18s ease;
+}
+.checklist input:checked{
+  border:2px solid var(--shu);background:var(--card);transform:rotate(-7deg);
+}
+.checklist input:checked::after{opacity:1;transform:none}
+.checklist input:focus-visible{outline:2px solid var(--sora);outline-offset:2px}
+.checklist label span{padding-top:2px}
+.checklist label.done{color:var(--ink-soft);background:transparent}
 
 .plainlist{display:grid;gap:8px}
 .plainlist li{

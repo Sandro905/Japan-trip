@@ -143,6 +143,7 @@ Icone: la barra in basso usa icone SVG a tratto (inline in `index.html`, colore 
 **Elementi firma — NON rimuovere né banalizzare**:
 - la spina della timeline (`.timeline::before`): gradiente verticale che racconta una giornata d'inverno (alba color pruno → cielo freddo → oro → tramonto vermiglio → notte);
 - il sigillo `.hanko` (旅) nell'hero della home e il punto rosso del brand (hinomaru);
+- la spunta delle checklist: una casella che viene timbrata 済 ("fatto") in vermiglio; niente testo barrato;
 - il motivo a onde seigaiha sulla testata della pagina giorno (`.dayhero::before`), solo CSS;
 - il contatore giapponese sotto il numero del giorno nelle schede della home (一日目, 二日目… da `kanjiNum()` in `app.js`).
 
