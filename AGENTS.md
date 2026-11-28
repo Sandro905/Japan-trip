@@ -138,6 +138,8 @@ Direzione: **"inchiostro e neve"** — carta washi, inchiostro sumi, indaco, un 
 
 Font (Google Fonts, caricati in `index.html`): **Shippori Mincho** = display/titoli · **Zen Kaku Gothic New** = corpo · **DM Mono** = orari, chip, etichette tecniche. In cinese (`html[lang="zh-Hans"]`) il display passa a **Noto Serif SC** e il corpo ai font di sistema, perché i font giapponesi non coprono i caratteri semplificati. Non introdurre altri font.
 
+Icone: la barra in basso usa icone SVG a tratto (inline in `index.html`, colore `currentColor`); i titoli di pagina non hanno emoji. Le emoji restano solo dove servono a riconoscere il contenuto (tappe della timeline, copertine, categorie delle prenotazioni).
+
 **Elementi firma — NON rimuovere né banalizzare**:
 - la spina della timeline (`.timeline::before`): gradiente verticale che racconta una giornata d'inverno (alba color pruno → cielo freddo → oro → tramonto vermiglio → notte);
 - il sigillo `.hanko` (旅) nell'hero della home e il punto rosso del brand (hinomaru);

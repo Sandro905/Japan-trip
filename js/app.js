@@ -257,7 +257,7 @@
     const seen = new Set();
     return `
     <div class="wrap">
-      <div class="hero"><h1>🎒 <span class="accent">${esc(t().packingTitle)}</span></h1></div>
+      <div class="hero"><h1>${esc(t().packingTitle)}</h1></div>
       ${groups.length ? groups.map((g) => `
         <div class="packgroup">
           <h3>${esc(L(g.h))}</h3>
@@ -283,7 +283,7 @@
       </div>`; };
     return `
     <div class="wrap">
-      <div class="hero"><h1>📋 <span class="accent">${esc(t().bookings)}</span></h1></div>
+      <div class="hero"><h1>${esc(t().bookings)}</h1></div>
       ${all.length ? BOOKING_CATS.map((c) => {
         const items = all.filter((b) => b.cat === c.id);
         if (!items.length) return "";
@@ -315,7 +315,7 @@
       block(t().practical, "📌", inf.practical);
     return `
     <div class="wrap">
-      <div class="hero"><h1>ℹ️ <span class="accent">${esc(t().info)}</span></h1></div>
+      <div class="hero"><h1>${esc(t().info)}</h1></div>
       ${body || emptyNote()}
       ${TRIP.download ? `
       <div class="section" style="text-align:center;margin-top:26px">

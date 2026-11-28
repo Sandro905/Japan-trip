@@ -95,7 +95,8 @@ body{
   font-size:.68rem;font-family:var(--font-mono);letter-spacing:.02em;
   position:relative;
 }
-.bottomnav a .ico{font-size:1.25rem;line-height:1}
+.bottomnav a .ico{line-height:1}
+.bottomnav a .ico svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav a.on{color:var(--ai);font-weight:500}
 .bottomnav a.on::before{
   content:"";position:absolute;top:-1px;left:50%;width:28px;height:2px;
