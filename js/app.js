@@ -106,7 +106,6 @@
         <div class="meta">
           <span class="chip">${esc(TRIP.dates)}</span>
           <span class="chip">${DAYS.length} ${esc(t().days).toLowerCase()}</span>
-          <span class="chip">IT · EN · 中文</span>
         </div>
       </div>
 
