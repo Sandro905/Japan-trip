@@ -6,7 +6,7 @@ function makeEl(id) {
   return {
     id, innerHTML: "", textContent: "", lang: "",
     dataset: {}, classList: { toggle(){}, add(){}, remove(){} },
-    addEventListener(){}, appendChild(){},
+    addEventListener(){}, appendChild(){}, setAttribute(){},
   };
 }
 
@@ -22,7 +22,7 @@ global.document = {
   querySelector: (s) => els[s] || makeEl(s),
   querySelectorAll: (s) => (s === ".bottomnav a" ? navAnchors : []),
   addEventListener() {},
-  documentElement: { lang: "" },
+  documentElement: { lang: "", setAttribute() {} },
 };
 global.window = { addEventListener() {}, scrollTo() {} };
 global.location = { hash: "#/home", protocol: "http:" };
@@ -31,6 +31,7 @@ const store = {};
 global.localStorage = {
   getItem: (k) => (k in store ? store[k] : null),
   setItem: (k, v) => (store[k] = String(v)),
+  removeItem: (k) => { delete store[k]; },
 };
 
 // load data + app

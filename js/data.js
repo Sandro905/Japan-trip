@@ -45,6 +45,7 @@ const UI = {
     bookingPage: "Pagina dell'hotel",
     empty: "Ancora da compilare.",
     saved: "spuntato e salvato sul telefono",
+    theme: "Tema chiaro / scuro",
   },
   en: {
     appTitle: "Japan 2027",
@@ -73,6 +74,7 @@ const UI = {
     bookingPage: "Hotel page",
     empty: "Still to be filled in.",
     saved: "ticked and saved on this phone",
+    theme: "Light / dark theme",
   },
   zh: {
     appTitle: "日本 2027",
@@ -101,6 +103,7 @@ const UI = {
     bookingPage: "酒店页面",
     empty: "待补充。",
     saved: "已勾选并保存在本机",
+    theme: "浅色 / 深色主题",
   }
 };
 

@@ -1,7 +1,7 @@
 // ============================================================
 // GIAPPONE 2027 — tiny hash-router SPA, no dependencies.
 // Routes: #/home  #/day/N  #/packing  #/info  #/bookings
-// Language persisted in localStorage ("jp_lang").
+// Language persisted in localStorage ("jp_lang"); theme override in "jp_theme".
 // All localStorage keys are prefixed "jp_": GitHub Pages serves every
 // repo of the same user from ONE origin, so unprefixed keys would
 // collide with the sibling trip sites.
@@ -17,6 +17,37 @@
   if (!LANGS.includes(lang)) lang = "it";
 
   const t = () => UI[lang];
+
+  // ---------- theme ----------
+  // Default = the phone setting. The switch stores an override ("jp_theme") only
+  // while it differs from the phone: switching back to the phone's own theme
+  // removes it, so the site follows the phone again.
+  const THEME_BG = { light: "#F4F1EA", dark: "#11162A" };
+  const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const sysTheme = () => (mqDark && mqDark.matches ? "dark" : "light");
+  function curTheme() {
+    const s = localStorage.getItem(NS + "theme");
+    return s === "dark" || s === "light" ? s : sysTheme();
+  }
+  function applyTheme() {
+    const th = curTheme();
+    document.documentElement.setAttribute("data-theme", th);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", THEME_BG[th]);
+    const btn = $("#themeBtn");
+    if (btn) {
+      btn.setAttribute("aria-label", t().theme);
+      btn.setAttribute("title", t().theme);
+      btn.setAttribute("aria-pressed", th === "dark" ? "true" : "false");
+    }
+  }
+  function toggleTheme() {
+    const next = curTheme() === "dark" ? "light" : "dark";
+    if (next === sysTheme()) localStorage.removeItem(NS + "theme");
+    else localStorage.setItem(NS + "theme", next);
+    applyTheme();
+  }
+  if (mqDark && mqDark.addEventListener) mqDark.addEventListener("change", applyTheme);
 
   // ---------- helpers ----------
   const esc = (s) =>
@@ -69,6 +100,7 @@
     $("#nav-bookings .lbl").textContent = t().bookings;
     $("#nav-info .lbl").textContent = t().info;
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    applyTheme();
   }
 
   // Ticks are stored per item id ("jp_<prefix>_<id>"), never per position:
@@ -358,6 +390,7 @@
 
   // ---------- events ----------
   document.addEventListener("click", (e) => {
+    if (e.target.closest("#themeBtn")) { toggleTheme(); return; }
     const lb = e.target.closest("[data-lang]");
     if (lb) {
       lang = lb.dataset.lang;

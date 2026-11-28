@@ -28,11 +28,13 @@
   --font-body:"Zen Kaku Gothic New",system-ui,sans-serif;
   --font-mono:"DM Mono",ui-monospace,monospace;
 }
-/* ---- Night theme: follows the phone setting. Indigo night, same accents, lifted
-   so they stay legible. Only tokens change: never hard-code a colour elsewhere. ---- */
-:root{color-scheme:light dark}
-@media (prefers-color-scheme:dark){
-  :root{
+/* ---- Night theme. Indigo night, same accents, lifted so they stay legible.
+   Only tokens change: never hard-code a colour elsewhere.
+   <html data-theme="light|dark"> is set by JS (inline script in index.html, then
+   app.js): the phone setting by default, or the choice made with the top-bar switch. ---- */
+:root{color-scheme:light}
+:root[data-theme="dark"]{
+    color-scheme:dark;
     --bg:#11162A;
     --card:#1A2038;
     --ink:#ECE7DB;
@@ -46,9 +48,8 @@
     --kinu:#272E4A;
     --line:#303858;
     --spine-night:#6A7396;
-  }
-  .bookcard .bphoto,.daycard .thumb .ph{filter:brightness(.9)}
 }
+[data-theme="dark"] .bookcard .bphoto,[data-theme="dark"] .daycard .thumb .ph{filter:brightness(.9)}
 
 /* Simplified Chinese: Japanese faces lack many simplified glyphs → use SC faces. */
 html[lang="zh-Hans"]{
@@ -96,7 +97,18 @@ body{
 .brand #brandTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brand .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--shu)} /* hinomaru */
 
+.tools{display:flex;align-items:center;gap:8px;flex:none}
 .langs{display:flex;gap:4px;flex:none}
+/* theme switch: shows the moon in light mode, the sun in dark mode */
+.themebtn{
+  width:31px;height:31px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid var(--line);border-radius:var(--radius-s);
+  background:transparent;color:var(--ink-soft);padding:0;
+}
+.themebtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .sun,[data-theme="dark"] .themebtn .moon{display:none}
+[data-theme="dark"] .themebtn .sun{display:block}
+.themebtn:focus-visible{outline:2px solid var(--sora);outline-offset:2px}
 .langs button{
   font-family:var(--font-mono);font-size:.72rem;
   padding:6px 9px;border-radius:var(--radius-s);border:1px solid var(--line);
