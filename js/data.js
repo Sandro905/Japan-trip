@@ -273,13 +273,19 @@ const DAYS = [
   num: 10,
   date: { it: "Mercoledì 3 febbraio", en: "Wednesday 3 February", zh: "2月3日 星期三" },
   title: { it: "Partenza", en: "Departure", zh: "启程回国" },
-  area: NONE,
+  area: { it: "Tokyo (NRT) → Hong Kong (HKG)", en: "Tokyo (NRT) → Hong Kong (HKG)", zh: "东京 (NRT) → 香港 (HKG)" },
   hotel: "—",
   hotelMap: "",
   grad: ["#1B1D2A", "#3F6C8F"], emoji: "✈️",
   intro: NONE,
+  groups: { fly: { it: "✈️ Tokyo → Hong Kong · HB321", en: "✈️ Tokyo → Hong Kong · HB321", zh: "✈️ 东京 → 香港 · HB321" } },
   timeline: [
-    { t: "—", icon: "🗓️", title: TBD, desc: NONE },
+    { t: "15:10", icon: "🛫", grp: "fly", title: { it: "Volo HB321 · Tokyo → Hong Kong", en: "Flight HB321 · Tokyo → Hong Kong", zh: "航班 HB321 · 东京 → 香港" },
+      desc: { it: "Partenza da Tokyo Narita (NRT), ~5h40 di volo.", en: "Departure from Tokyo Narita (NRT), ~5h40 flight.", zh: "东京成田机场 (NRT) 起飞，飞行约5小时40分。" },
+      places: [P("Narita (NRT)", "Narita International Airport")], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
+    { t: "19:50", icon: "🛬", grp: "fly", title: { it: "Arrivo a Hong Kong (HKG)", en: "Arrival in Hong Kong (HKG)", zh: "抵达香港 (HKG)" },
+      desc: { it: "19:50 ora locale (Hong Kong è 1 ora indietro rispetto a Tokyo).", en: "19:50 local time (Hong Kong is 1 hour behind Tokyo).", zh: "当地时间19:50（香港比东京晚1小时）。" },
+      places: [P("Hong Kong (HKG)", "Hong Kong International Airport")] },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -333,9 +339,18 @@ const BOOKING_CATS = {
 };
 
 const BOOKINGS = {
-  it: [],
-  en: [],
-  zh: [],
+  it: [
+    { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
+      ["Data", "Mer 3 feb 2027"], ["Orari", "15:10 → 19:50 (NRT → HKG), ore locali"], ["Durata", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
+  ],
+  en: [
+    { cat: "voli", s: "🛫", what: "HB321 · Tokyo → Hong Kong", rows: [
+      ["Date", "Wed 3 Feb 2027"], ["Times", "15:10 → 19:50 (NRT → HKG), local times"], ["Duration", "~5h40"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
+  ],
+  zh: [
+    { cat: "voli", s: "🛫", what: "HB321 · 东京 → 香港", rows: [
+      ["日期", "2027年2月3日 星期三"], ["时间", "15:10 → 19:50 (NRT → HKG)，均为当地时间"], ["时长", "约5小时40分"] ], flightStatus: "https://www.flightradar24.com/data/flights/hb321" },
+  ],
 };
 
 // ============================================================
