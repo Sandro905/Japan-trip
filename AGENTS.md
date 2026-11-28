@@ -15,7 +15,7 @@ Sito statico **senza backend e senza build step** per un itinerario di viaggio i
 1. **Nessuna dipendenza, nessun bundler, nessun framework.** Solo file statici: aprire `index.html` deve bastare.
 2. **Tono impersonale in TUTTE le lingue.** IT: infinito ("Andare a Kyoto", "Prenotare in anticipo"), mai imperativo diretto ("Andate", "Prenota"). EN: frasi sostantivate ("Transfer to Kyoto", "Breakfast at the hotel"), evitare l'imperativo rivolto al lettore. ZH: forma standard impersonale (前往京都).
 3. **Ogni contenuto esiste nelle 3 lingue.** Non aggiungere mai testo in una lingua sola: la UI mostrerebbe `undefined`.
-4. **Niente foto scaricate da internet** (copyright/link morti). Solo gradienti CSS + eventuali foto personali dell'utente in `img/`. Eccezione decisa dal proprietario: le foto delle stanze fornite da lui per le schede prenotazione (es. `img/sapporo-garden-palace.webp`).
+4. **Niente dati personali.** Il sito è pubblico: mai numeri di prenotazione, nomi e cognomi, ID cliente, dati di pagamento, numeri di documento, email o telefoni privati, né PDF di conferma nel repo. Vanno bene i dati della struttura (nome, indirizzo, telefono dell'hotel) e quelli del viaggio (date, orari, numeri di volo).
 5. **Mobile-first**: il sito viene usato su telefono, in viaggio, spesso offline.
 
 ---
@@ -29,7 +29,7 @@ js/data.js          ★ TUTTI I CONTENUTI. 95% delle modifiche avviene qui.
 js/app.js           Router + funzioni di rendering. Toccare solo per nuove feature/pagine.
 sw.js               Service worker (cache offline). Bump di CACHE a ogni release (v. §7).
 files/*.md          Itinerario completo scaricabile (opzionale; attivarlo con TRIP.download).
-img/                Foto personali opzionali: day1.jpg … day10.jpg (v. §6).
+img/                Foto: copertine day1.jpg … day10.jpg (v. §6) e foto delle schede prenotazione.
 tools/smoke.js      Test: renderizza tutte le rotte × 3 lingue. Eseguire dopo OGNI modifica.
 tools/serve.ps1     Server statico locale per l'anteprima (v. .claude/launch.json, porta 8010).
 README.md           Istruzioni di hosting per l'utente finale.
@@ -91,7 +91,7 @@ Segnaposto pronti: `TBD` ("Da definire" nelle 3 lingue) e `NONE` (stringhe vuote
 ### 3.3 Altre strutture
 - `PACKING[lang]` → `[{ h: "titolo gruppo", items: ["voce", …] }, …]`.
   ⚠️ Le spunte sono salvate in localStorage con chiave `jp_pk_<gruppo>_<indice>`: **riordinare o inserire voci in mezzo** invalida le spunte già fatte dall'utente (accettabile, ma saperlo).
-- `BOOKINGS[lang]` → `[{ cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [["etichetta","valore"], …] }, …]`; `cat` è un `id` di `BOOKING_CATS[lang]` (alloggi, voli, ristoranti, attivita, trasporti). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Non pubblicare numeri di prenotazione, nomi o dati di pagamento: il sito è pubblico.
+- `BOOKINGS[lang]` → `[{ cat, s: "emoji", what, sub?, map?, img?, tel?, url?, flightStatus?, rows: [["etichetta","valore"], …] }, …]`; `cat` è un `id` di `BOOKING_CATS[lang]` (alloggi, voli, ristoranti, attivita, trasporti). `img` = foto in testa alla scheda (file in `img/`), `tel` = bottone 📞, `url` = bottone 🔗 (etichetta `UI.bookingPage`). Niente dati personali (v. §1, regola 4).
 - `INFO[lang]` → `{ bureaucracy: [...], health: [...], transit: [...], practical: [...] }`. `bureaucracy` è una checklist spuntabile (chiavi `jp_bur_<indice>`).
 - `FLEX[lang]` → `[["cosa", "giorno", "recupero"], …]`.
 - `CHAPTERS[lang]` → `[{ n, where, nights, vibe }, …]`.
@@ -144,9 +144,11 @@ Copertine: gradiente `d.grad` sempre dipinto; se esiste `img/dayN.jpg` viene mos
 
 ---
 
-## 6. Foto personali
+## 6. Foto
 
-Convenzione: `img/day1.jpg … day10.jpg`, orizzontali, ~1200 px, < 300 KB. Nessuna configurazione: il CSS le usa se esistono. Non committare foto coperte da copyright altrui.
+Convenzione: `img/day1.jpg … day10.jpg`, orizzontali, ~1200 px, < 300 KB. Nessuna configurazione: il CSS le usa se esistono.
+
+Foto delle prenotazioni: file in `img/` con nome parlante (es. `sapporo-garden-palace.webp`), collegati col campo `img` della scheda. Le foto possono venire anche da internet; tenerle sempre come file locali (mai hotlink: i link muoiono e offline non si vedono) e leggere (< 300 KB).
 
 ---
 
@@ -180,5 +182,6 @@ Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagi
 - Non usare `innerHTML` con testo utente non passato da `esc()` (in `app.js`).
 - Non rimuovere il fallback a gradiente delle copertine.
 - Non cambiare i percorsi relativi in assoluti (`/css/...`): su GitHub Pages il sito vive in una sottocartella (`/nomerepo/`) e i path assoluti si rompono.
+- Non inserire dati personali in nessun file del repo (v. §1, regola 4).
 - Non usare localStorage/sessionStorage senza il prefisso `jp_` (in `app.js`: costante `NS`): l'origine è condivisa con gli altri siti di viaggio.
 - Non tradurre i nomi propri (ristoranti, templi, hotel): restano in originale in tutte le lingue.
