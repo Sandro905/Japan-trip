@@ -1,0 +1,359 @@
+/* ============================================================
+   GIAPPONE 2027 — "Inchiostro e neve" (winter ink on washi)
+   Palette: washi paper bg, sumi ink, indigo primary, vermilion seal.
+   Type: Shippori Mincho (display) / Zen Kaku Gothic New (body) / DM Mono (times)
+   Signature: each day's timeline spine is a vertical gradient
+   that follows a winter day (plum dawn → cold sky → gold → vermilion dusk → night).
+   ============================================================ */
+
+:root{
+  --bg:#F4F1EA;          /* washi */
+  --card:#FCFAF5;
+  --ink:#1B1D2A;         /* sumi */
+  --ink-soft:#5A5D6B;
+  --ai:#1F2F4F;          /* indigo — primary */
+  --sora:#3F6C8F;        /* winter sky — cool accent */
+  --shu:#C8402B;         /* vermilion — warm accent, use sparingly */
+  --kin:#B8924A;         /* gold */
+  --ume:#C9708C;         /* plum blossom */
+  --kinu:#E9E3D6;        /* chip */
+  --line:#DAD4C6;
+  --radius:10px;
+  --radius-s:4px;
+  --maxw:680px;
+  --nav-h:64px;
+  --font-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --font-body:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+}
+/* Simplified Chinese: Japanese faces lack many simplified glyphs → use SC faces. */
+html[lang="zh-Hans"]{
+  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-body:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,241,234,.92);
+  background:color-mix(in srgb, var(--bg) 90%, white);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 18px;
+}
+.brand{
+  font-family:var(--font-display);
+  font-weight:700;font-size:.98rem;letter-spacing:.01em;
+  color:var(--ai);text-decoration:none;
+  display:flex;align-items:center;gap:9px;min-width:0;
+}
+.brand #brandTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--shu)} /* hinomaru */
+
+.langs{display:flex;gap:4px;flex:none}
+.langs button{
+  font-family:var(--font-mono);font-size:.72rem;
+  padding:6px 9px;border-radius:var(--radius-s);border:1px solid var(--line);
+  background:transparent;color:var(--ink-soft);cursor:pointer;
+}
+.langs button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+
+/* ---------- Bottom nav ---------- */
+.bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);
+  background:var(--card);
+  border-top:1px solid var(--line);
+  display:flex;
+}
+.bottomnav a{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;text-decoration:none;color:var(--ink-soft);
+  font-size:.68rem;font-family:var(--font-mono);letter-spacing:.02em;
+  position:relative;
+}
+.bottomnav a .ico{font-size:1.25rem;line-height:1}
+.bottomnav a.on{color:var(--ai);font-weight:500}
+.bottomnav a.on::before{
+  content:"";position:absolute;top:-1px;left:50%;width:28px;height:2px;
+  transform:translateX(-50%);background:var(--shu);
+}
+
+/* ---------- Home hero ---------- */
+.hero{
+  padding:38px 0 22px;position:relative;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.1rem,9vw,3.1rem);
+  font-weight:800;letter-spacing:-.01em;line-height:1.1;
+  color:var(--ink);
+}
+.hero h1 .accent{color:var(--shu)}
+.hero p{margin-top:10px;color:var(--ink-soft);font-size:1rem}
+.hero .meta{
+  margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;
+}
+/* hanko: the red seal stamped on the title page */
+.hanko{
+  position:absolute;right:2px;top:30px;
+  width:46px;height:46px;display:grid;place-items:center;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:800;font-size:1.55rem;line-height:1;
+  color:var(--shu);border:2.5px solid var(--shu);border-radius:7px;
+  transform:rotate(-6deg);opacity:.9;
+}
+.chip{
+  font-family:var(--font-mono);font-size:.7rem;
+  background:var(--kinu);border-radius:var(--radius-s);padding:6px 10px;color:var(--ink);
+}
+
+/* ---------- Sections & cards ---------- */
+.section{margin:28px 0}
+.section > h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:1.15rem;letter-spacing:.01em;margin-bottom:12px;color:var(--ink);
+  display:flex;align-items:center;gap:10px;
+}
+.section > h2::before{
+  content:"";flex:none;width:7px;height:7px;background:var(--shu);
+}
+.section > h2::after{
+  content:"";flex:1;height:1px;background:var(--line);
+}
+
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;
+}
+.card + .card{margin-top:10px}
+
+.empty{
+  border:1px dashed var(--line);border-radius:var(--radius);
+  padding:26px 16px;text-align:center;
+  font-family:var(--font-mono);font-size:.75rem;color:var(--ink-soft);
+}
+
+/* chapters */
+.chapters{display:grid;gap:12px}
+.chapter{display:flex;gap:14px;align-items:flex-start}
+.chapter .n{
+  font-family:var(--font-display);font-weight:800;font-size:1.6rem;
+  color:var(--kin);line-height:1.1;min-width:28px;
+}
+.chapter .t{font-weight:700}
+.chapter .s{color:var(--ink-soft);font-size:.9rem}
+.chapter .nights{font-family:var(--font-mono);font-size:.68rem;color:var(--sora);font-weight:400}
+
+/* day list on home */
+.daylist{display:grid;gap:10px}
+.daycard{
+  display:block;text-decoration:none;color:inherit;
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:var(--card);
+  transition:transform .15s ease;
+}
+.daycard:active{transform:scale(.985)}
+.daycard .cover{
+  height:74px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;color:#fff;position:relative;
+  background-size:cover;background-position:center;
+}
+/* seigaiha (wave) pattern, faint, over the gradient */
+.daycard .cover::before,.dayhero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 9px, rgba(255,255,255,.16) 9px 10px, transparent 10px 14px, rgba(255,255,255,.16) 14px 15px, transparent 15px 19px, rgba(255,255,255,.16) 19px 20px, transparent 20px),
+    radial-gradient(circle at 50% 100%, transparent 9px, rgba(255,255,255,.16) 9px 10px, transparent 10px 14px, rgba(255,255,255,.16) 14px 15px, transparent 15px 19px, rgba(255,255,255,.16) 19px 20px, transparent 20px);
+  background-size:40px 20px;
+  background-position:0 0,20px 10px;
+}
+.daycard .cover .dn{
+  font-family:var(--font-display);font-weight:800;font-size:1.6rem;
+  position:relative;text-shadow:0 1px 8px rgba(0,0,0,.3);
+}
+.daycard .cover .de{font-size:1.7rem;position:relative}
+.daycard .body{padding:12px 16px}
+.daycard .body .t{font-weight:700;font-family:var(--font-display);font-size:1.02rem}
+.daycard .body .s{color:var(--ink-soft);font-size:.85rem;margin-top:2px}
+.daycard .body .d{font-family:var(--font-mono);font-size:.68rem;color:var(--sora);margin-top:6px}
+
+/* download button */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ai);color:#fff;text-decoration:none;
+  padding:12px 18px;border-radius:var(--radius-s);font-weight:700;font-size:.92rem;
+  border:none;cursor:pointer;
+}
+.btn.ghost{background:transparent;color:var(--ai);border:1.5px solid var(--ai)}
+.btn:active{opacity:.85}
+
+/* ---------- Day page ---------- */
+.dayhero{
+  border-radius:var(--radius);overflow:hidden;margin-top:18px;
+  color:#fff;position:relative;
+  background-size:cover;background-position:center;
+}
+.dayhero .inner{padding:28px 18px 22px;position:relative}
+.dayhero .kicker{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.dayhero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,6.5vw,2.1rem);line-height:1.15;margin-top:6px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.dayhero .sub{margin-top:8px;font-size:.9rem;opacity:.95}
+.dayhero .stays{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.dayhero .stays:empty{display:none}
+.dayhero .stay{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,.35);
+  padding:7px 12px;border-radius:var(--radius-s);font-size:.8rem;color:#fff;text-decoration:none;
+}
+.dayhero .stay.checkout{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.28)}
+.intro{margin:16px 2px;color:var(--ink-soft);font-size:.95rem}
+
+/* ---- SIGNATURE: timeline with winter-day gradient spine ---- */
+.timeline{position:relative;margin:18px 0;padding-left:64px}
+.timeline::before{
+  content:"";position:absolute;left:52px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,
+    #E3A9B9 0%,        /* plum dawn     */
+    var(--sora) 36%,   /* cold noon sky */
+    var(--kin) 64%,    /* low gold sun  */
+    var(--shu) 84%,    /* vermilion dusk*/
+    #141A2E 100%);     /* night         */
+}
+.tstop{position:relative;padding:0 0 22px 18px}
+.tstop:last-child{padding-bottom:4px}
+.tstop .time{
+  position:absolute;left:-64px;top:3px;width:46px;text-align:right;
+  font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);
+}
+.tstop .knot{
+  position:absolute;left:-16px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--ai);
+}
+.tstop .tt{
+  font-family:var(--font-display);font-weight:700;
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+}
+.tstop .tt .ic{font-size:1.05rem}
+.tstop .td{color:var(--ink-soft);font-size:.88rem;margin-top:4px}
+/* grouped run of stops (e.g. multi-leg flight / train chain): card in the content
+   column, times/knots stay on the rail so the spine still threads through */
+.tgroup{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);
+  background:color-mix(in srgb, var(--sora) 6%, var(--card));
+  padding:10px 12px 0 0;margin:2px 0 22px;
+}
+.tgroup .tgh{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sora);margin:0 0 12px 18px;
+}
+.tgroup .tstop:last-child{padding-bottom:14px}
+
+.maplink{
+  display:inline-flex;align-items:center;gap:5px;margin-top:7px;max-width:100%;min-width:0;
+  font-family:var(--font-mono);font-size:.68rem;text-decoration:none;
+  color:var(--sora);border:1px solid var(--line);border-radius:var(--radius-s);padding:4px 9px;
+  background:var(--card);
+}
+.maplink .mn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.maplinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.maplinks .maplink{margin-top:0}
+
+/* ---- Trip map (Google My Maps embed) ---- */
+.mapembed{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:var(--card);
+  height:380px;
+}
+.mapembed iframe{width:100%;height:100%;border:0;display:block}
+
+/* plan B / notes */
+.callout{
+  border-radius:var(--radius);padding:14px 16px;margin:14px 0;font-size:.88rem;
+  border:1px solid;border-left-width:3px;
+}
+.callout.planb{background:#FBEFEA;border-color:#E6BFB3;border-left-color:var(--shu);color:#6A2A1C}
+.callout.notes{background:#F3EFE3;border-color:#DDD3BB;border-left-color:var(--kin);color:#4A3F25}
+.callout.transport{background:#EAF0F5;border-color:#C6D5E1;border-left-color:var(--sora);color:#1F2F4F}
+.callout h3{font-family:var(--font-display);font-size:.9rem;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.callout ul{padding-left:18px;display:grid;gap:5px}
+
+/* day pager */
+.pager{display:flex;justify-content:space-between;gap:10px;margin:26px 0 10px}
+.pager a{
+  flex:1;text-align:center;text-decoration:none;color:var(--ai);
+  font-family:var(--font-mono);font-size:.68rem;white-space:nowrap;
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 4px;
+  background:var(--card);
+}
+.pager a.disabled{opacity:.35;pointer-events:none}
+
+/* ---------- Packing / info lists ---------- */
+.packgroup h3, .infogroup h3{
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
+  margin:18px 0 8px;color:var(--ai);
+}
+.checklist{display:grid;gap:8px}
+.checklist label{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:10px 12px;font-size:.88rem;cursor:pointer;
+}
+.checklist input{margin-top:4px;accent-color:var(--shu);min-width:16px;height:16px}
+.checklist label.done{opacity:.45;text-decoration:line-through}
+
+.plainlist{display:grid;gap:8px}
+.plainlist li{
+  list-style:none;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius-s);padding:10px 12px;font-size:.88rem;
+}
+
+/* bookings table (cards on mobile) */
+.bookcard{display:grid;gap:4px}
+.bookcard .bw{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.bookcard .bw a{color:inherit}
+.bookcard .bsub{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--sora);margin:-1px 0 3px}
+.bookcard .maplink{justify-self:start;margin-top:9px}
+.bookcard .lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sora);margin-top:4px}
+.bookcard .bv{font-size:.85rem;color:var(--ink-soft)}
+
+/* flex table */
+.flexrow{display:grid;gap:3px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.flexrow:last-child{border-bottom:none}
+.flexrow .fw{font-weight:700}
+.flexrow .fg{font-family:var(--font-mono);font-size:.68rem;color:var(--shu);font-weight:400}
+.flexrow .fr2{color:var(--ink-soft);font-size:.84rem}
+
+.smallnote{font-size:.75rem;color:var(--ink-soft);margin-top:12px;font-family:var(--font-mono)}
+
+footer{margin:36px 0 14px;text-align:center;color:var(--ink-soft);font-size:.72rem;font-family:var(--font-mono)}
+
+/* larger screens: keep the phone feel, centred */
+@media(min-width:720px){
+  .daylist{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:3.4rem}
+}
