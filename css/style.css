@@ -265,7 +265,21 @@ body{
   color:#fff;position:relative;
   background-size:cover;background-position:center;
 }
-.dayhero .inner{padding:28px 18px 22px;position:relative}
+.dayhero{min-height:158px}
+.dayhero .inner{padding:28px 58px 22px 18px;position:relative}
+/* tategaki: the date written vertically down the right edge, weekday in a ring */
+.dayhero .tate{
+  position:absolute;top:16px;right:16px;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;
+  color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.3);
+}
+.dayhero .tate span{writing-mode:vertical-rl;text-orientation:upright;font-size:.8rem;letter-spacing:.2em;line-height:1}
+.dayhero .tate b{
+  width:22px;height:22px;display:grid;place-items:center;
+  border:1.5px solid rgba(255,255,255,.85);border-radius:50%;
+  font-size:.7rem;line-height:1;font-weight:700;
+}
 .dayhero .kicker{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
 .dayhero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,6.5vw,2.1rem);line-height:1.15;margin-top:6px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
 .dayhero .sub{margin-top:8px;font-size:.9rem;opacity:.95}

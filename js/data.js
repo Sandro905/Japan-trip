@@ -11,6 +11,8 @@ const TRIP = {
   name: { it: "Giappone", en: "Japan", zh: "日本" },
   year: "2027",
   dates: "25 · 01 → 03 · 02 · 2027",
+  // Data del giorno 1 (AAAA-MM-GG): da qui si ricava la data giapponese verticale di ogni giorno.
+  start: "2027-01-25",
   // ID di una mappa Google My Maps (stringa "mid"). null = sezione mappa nascosta.
   mapId: null,
   // Percorso dell'itinerario scaricabile, es. "files/Itinerario_Giappone.md". null = bottone nascosto.

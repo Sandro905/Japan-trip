@@ -72,6 +72,15 @@
     const tens = Math.floor(n / 10), ones = n % 10;
     return (tens > 1 ? k[tens] : "") + (tens ? "十" : "") + k[ones];
   }
+  // Japanese date of day n, for the vertical strip on the day hero: 一月二十六日 + 火 (weekday)
+  function jpDate(n) {
+    const [y, m, d] = TRIP.start.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + n - 1));
+    return {
+      date: kanjiNum(dt.getUTCMonth() + 1) + "月" + kanjiNum(dt.getUTCDate()) + "日",
+      wd: "日月火水木金土"[dt.getUTCDay()],
+    };
+  }
   const emptyNote = () => `<div class="empty">${esc(t().empty)}</div>`;
 
   function coverStyle(d) {
@@ -221,6 +230,7 @@
     return `
     <div class="wrap">
       <div class="dayhero" style="${coverStyle(d)}">
+        <div class="tate" lang="ja" aria-hidden="true"><span>${jpDate(d.num).date}</span><b>${jpDate(d.num).wd}</b></div>
         <div class="inner">
           <div class="kicker">${kicker}</div>
           <h1>${d.emoji} ${dayLabel(d.num)} — ${esc(d.title[lang])}</h1>

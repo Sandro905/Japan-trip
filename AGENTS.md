@@ -47,6 +47,7 @@ Tutte le strutture sono `const` globali caricate prima di `app.js`. Ogni testo v
 ```js
 { name: { it, en, zh },   // titolo dell'hero in home
   year: "2027", dates: "25 · 01 → 03 · 02 · 2027",
+  start: "2027-01-25",    // data del giorno 1: da qui la data giapponese verticale dei giorni
   mapId: null,            // "mid" di una mappa Google My Maps; null = sezione mappa nascosta
   download: null }        // es. "files/Itinerario_Giappone.md"; null = bottone nascosto
 ```
@@ -147,6 +148,7 @@ Icone: la barra in basso usa icone SVG a tratto (inline in `index.html`, colore 
 - il sigillo `.hanko` (旅) nell'hero della home e il punto rosso del brand (hinomaru);
 - la spunta delle checklist: una casella che viene timbrata 済 ("fatto") in vermiglio; niente testo barrato;
 - il motivo a onde seigaiha sulla testata della pagina giorno (`.dayhero::before`), solo CSS;
+- la data giapponese in verticale sul bordo destro della testata del giorno (`.tate`: 一月二十六日 + giorno della settimana in un cerchio), calcolata da `TRIP.start` con `jpDate()` in `app.js` — se cambiano le date del viaggio basta aggiornare `TRIP.start`;
 - il contatore giapponese sotto il numero del giorno nelle schede della home (一日目, 二日目… da `kanjiNum()` in `app.js`).
 
 Schede dei giorni in home: volutamente sobrie, su carta. Il colore `d.grad` è solo una fascia sottile a sinistra; a destra un riquadro con l'emoji del giorno, coperto dalla foto `img/dayN.jpg` se esiste. Non tornare alle copertine a gradiente pieno.
