@@ -218,19 +218,20 @@ Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagi
 
 **Inserito**
 - Giorni 1–10: date corrette (lun 25 gen → mer 3 feb 2027).
-- Alloggio: Sapporo Garden Palace, 25 → 30 gen (5 notti; due prenotazioni separate per la stessa camera: 25–26 a parte, 26–30 su Agoda). Scheda in `BOOKINGS`, `stay` nei giorni 1–5, tappa di check-in nel giorno 1 (15:00) e di check-out nel giorno 6 (senza orario: il limite è 11:00 ma il volo parte alle 11:05).
+- Alloggio: Sapporo Garden Palace, 25 → 30 gen (5 notti; due prenotazioni separate per la stessa camera: 25–26 a parte, 26–30 su Agoda). Scheda in `BOOKINGS`, `stay` nei giorni 1–5, tappa di check-in nel giorno 1 (senza orario: possibile dalle 15:00, l'atterraggio è alle 14:05) e di check-out nel giorno 6 (senza orario: il limite è 11:00 ma il volo parte alle 11:05).
+- Volo di andata: UO866 HK Express, Hong Kong T2 02:55 → Fukuoka 07:10, poi HD113 Air Do, Fukuoka 11:50 → Sapporo New Chitose 14:05, 25 gen. Scalo di 4h40 con bagagli da ritirare e reimbarcare. Due schede in `BOOKINGS` e tappe nel giorno 1.
 - Volo interno: GK104 Jetstar Japan, Sapporo New Chitose 11:05 → Tokyo Narita T3 13:00, 30 gen. Scheda in `BOOKINGS` (con franchigia bagagli) e tappe nel giorno 6.
 - Volo di ritorno: HB321 Tokyo Narita 15:10 → Hong Kong 19:50, 3 feb. Scheda in `BOOKINGS` e tappe nel giorno 10.
 
 **Segnaposto o provvisorio**
-- Titoli dei giorni 2–9 = `TBD`; i giorni 2, 3, 4, 5, 7, 8, 9 hanno una sola tappa segnaposto; il giorno 1 ha un segnaposto più il check-in; il giorno 6 ha solo check-out e volo.
+- Titoli dei giorni 2–9 = `TBD`; i giorni 2, 3, 4, 5, 7, 8, 9 hanno una sola tappa segnaposto; il giorno 1 ha voli e check-in; il giorno 6 ha solo check-out e volo.
 - `emoji` e `grad` di tutti i giorni sono provvisori, scelti prima di conoscere l'itinerario: adattarli al contenuto reale del giorno.
 - `area` è compilata solo per i giorni 1–5 (Sapporo), 6 e 10.
-- Durate dei voli (HB321 ~5h40, GK104 ~1h55) calcolate dagli orari, non da un documento; i link `flightStatus` non sono stati verificati.
+- Durate dei voli (UO866 ~3h15, HD113 ~2h15, GK104 ~1h55, HB321 ~5h40) calcolate dagli orari, non da un documento; i link `flightStatus` non sono stati verificati.
 - Giorno 6: mancano l'orario reale di check-out e il trasferimento hotel → New Chitose.
 
 **Mancante** (non si sa ancora, chiedere al proprietario)
-- Volo di andata e arrivo a Sapporo del giorno 1 (orario di check-in del 25 gen assunto uguale a quello della prenotazione 26–30: dalle 15:00; condizioni di cancellazione della notte 25–26 non note).
+- Giorno 1: trasferimento New Chitose → hotel e resto della giornata; franchigia bagagli dei due voli di andata (orario di check-in del 25 gen assunto uguale a quello della prenotazione 26–30: dalle 15:00; condizioni di cancellazione della notte 25–26 non note).
 - Alloggi dal 30 gen al 3 feb (giorni 6–9, a Tokyo o dintorni: il 30 si atterra a Narita) e trasferimento a Narita del giorno 10.
 - Tutte le tappe giornaliere; `CHAPTERS`, `PACKING`, `INFO`, `FLEX`; mappa (`TRIP.mapId`) e itinerario scaricabile (`TRIP.download`).
 
