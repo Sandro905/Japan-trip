@@ -212,14 +212,21 @@ const DAYS = [
   num: 6,
   date: { it: "Sabato 30 gennaio", en: "Saturday 30 January", zh: "1月30日 星期六" },
   title: TBD,
-  area: NONE,
+  area: { it: "Sapporo → Tokyo", en: "Sapporo → Tokyo", zh: "札幌 → 东京" },
   stay: null,
   grad: ["#B8924A", "#C8402B"], emoji: "♨️",
   intro: NONE,
+  groups: { fly: { it: "✈️ Sapporo → Tokyo · GK104", en: "✈️ Sapporo → Tokyo · GK104", zh: "✈️ 札幌 → 东京 · GK104" } },
   timeline: [
-    { t: "11:00", icon: "🧳", title: { it: "Check-out · Sapporo Garden Palace", en: "Check-out · Sapporo Garden Palace", zh: "退房 · Sapporo Garden Palace" },
-      desc: { it: "Check-out entro le 11:00.", en: "Check-out by 11:00.", zh: "11:00前退房。" },
+    { t: "—", icon: "🧳", title: { it: "Check-out · Sapporo Garden Palace", en: "Check-out · Sapporo Garden Palace", zh: "退房 · Sapporo Garden Palace" },
+      desc: { it: "Check-out di prima mattina: il limite dell'hotel è alle 11:00, ma il volo per Tokyo parte alle 11:05.", en: "Early-morning check-out: the hotel limit is 11:00, but the flight to Tokyo leaves at 11:05.", zh: "清晨退房：酒店退房时限为11:00，但飞往东京的航班11:05起飞。" },
       places: [P("Sapporo Garden Palace")] },
+    { t: "11:05", icon: "🛫", grp: "fly", title: { it: "Volo GK104 · Sapporo → Tokyo", en: "Flight GK104 · Sapporo → Tokyo", zh: "航班 GK104 · 札幌 → 东京" },
+      desc: { it: "Jetstar Japan. Partenza da New Chitose (CTS), terminal nazionale; ~1h55 di volo. In stiva 1 collo da 20 kg a testa; in cabina max 7 kg in totale.", en: "Jetstar Japan. Departure from New Chitose (CTS), domestic terminal; ~1h55 flight. 1 checked piece of 20 kg per person; max 7 kg in total in the cabin.", zh: "捷星日本航空。新千岁机场 (CTS) 国内航站楼起飞，飞行约1小时55分。每人托运1件20公斤；随身行李合计不超过7公斤。" },
+      places: [P("New Chitose (CTS)", "New Chitose Airport Domestic Terminal")], flightStatus: "https://www.flightradar24.com/data/flights/gk104" },
+    { t: "13:00", icon: "🛬", grp: "fly", title: { it: "Arrivo a Tokyo Narita (NRT · T3)", en: "Arrival at Tokyo Narita (NRT · T3)", zh: "抵达东京成田机场 (NRT · T3)" },
+      desc: NONE,
+      places: [P("Narita T3", "Narita International Airport Terminal 3")] },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -335,6 +342,8 @@ const LBL = {
   date:       { it: "Data",           en: "Date",           zh: "日期" },
   times:      { it: "Orari",          en: "Times",          zh: "时间" },
   duration:   { it: "Durata",         en: "Duration",       zh: "时长" },
+  cabinBag:   { it: "Bagaglio a mano", en: "Cabin baggage",  zh: "随身行李" },
+  holdBag:    { it: "Bagaglio in stiva", en: "Checked baggage", zh: "托运行李" },
 };
 
 const BOOKINGS = [
@@ -355,6 +364,16 @@ const BOOKINGS = [
     ] },
 
   // ---- VOLI ----
+  { cat: "voli", s: "🛫", what: { it: "GK104 · Sapporo → Tokyo", en: "GK104 · Sapporo → Tokyo", zh: "GK104 · 札幌 → 东京" },
+    sub: "Jetstar Japan",
+    flightStatus: "https://www.flightradar24.com/data/flights/gk104",
+    rows: [
+      [LBL.date,     { it: "Sab 30 gen 2027", en: "Sat 30 Jan 2027", zh: "2027年1月30日 星期六" }],
+      [LBL.times,    { it: "11:05 → 13:00 · New Chitose (CTS), terminal nazionale → Narita (NRT), Terminal 3", en: "11:05 → 13:00 · New Chitose (CTS), domestic terminal → Narita (NRT), Terminal 3", zh: "11:05 → 13:00 · 新千岁机场 (CTS) 国内航站楼 → 成田机场 (NRT) 3号航站楼" }],
+      [LBL.duration, { it: "~1h55", en: "~1h55", zh: "约1小时55分" }],
+      [LBL.cabinBag, { it: "A testa: 1 oggetto personale (sotto il sedile davanti) + 1 bagaglio a mano max 56×36×23 cm. Peso totale dei due: max 7 kg", en: "Per person: 1 personal item (under the seat in front) + 1 carry-on bag max 56×36×23 cm. Combined weight of the two: max 7 kg", zh: "每人：1件随身小包（放在前排座椅下）+ 1件手提行李，最大56×36×23厘米。两件合计不超过7公斤" }],
+      [LBL.holdBag,  { it: "A testa: 1 collo da 20 kg, max 100×100×100 cm", en: "Per person: 1 piece of 20 kg, max 100×100×100 cm", zh: "每人：1件，20公斤，最大100×100×100厘米" }],
+    ] },
   { cat: "voli", s: "🛫", what: { it: "HB321 · Tokyo → Hong Kong", en: "HB321 · Tokyo → Hong Kong", zh: "HB321 · 东京 → 香港" },
     flightStatus: "https://www.flightradar24.com/data/flights/hb321",
     rows: [

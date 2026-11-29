@@ -218,18 +218,20 @@ Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagi
 
 **Inserito**
 - Giorni 1–10: date corrette (lun 25 gen → mer 3 feb 2027).
-- Alloggio: Sapporo Garden Palace, 26 → 30 gen (4 notti). Scheda in `BOOKINGS`, `stay` nei giorni 2–5, tappa di check-in nel giorno 2 (15:00) e di check-out nel giorno 6 (11:00).
+- Alloggio: Sapporo Garden Palace, 26 → 30 gen (4 notti). Scheda in `BOOKINGS`, `stay` nei giorni 2–5, tappa di check-in nel giorno 2 (15:00) e di check-out nel giorno 6 (senza orario: il limite è 11:00 ma il volo parte alle 11:05).
+- Volo interno: GK104 Jetstar Japan, Sapporo New Chitose 11:05 → Tokyo Narita T3 13:00, 30 gen. Scheda in `BOOKINGS` (con franchigia bagagli) e tappe nel giorno 6.
 - Volo di ritorno: HB321 Tokyo Narita 15:10 → Hong Kong 19:50, 3 feb. Scheda in `BOOKINGS` e tappe nel giorno 10.
 
 **Segnaposto o provvisorio**
-- Titoli dei giorni 2–9 = `TBD`; i giorni 1, 3, 4, 5, 7, 8, 9 hanno una sola tappa segnaposto; il giorno 6 ha solo il check-out.
+- Titoli dei giorni 2–9 = `TBD`; i giorni 1, 3, 4, 5, 7, 8, 9 hanno una sola tappa segnaposto; il giorno 6 ha solo check-out e volo.
 - `emoji` e `grad` di tutti i giorni sono provvisori, scelti prima di conoscere l'itinerario: adattarli al contenuto reale del giorno.
-- `area` è compilata solo per i giorni 2–5 (Sapporo) e 10.
-- Durata del volo HB321 (~5h40) calcolata dagli orari, non da un documento; il link `flightStatus` non è stato verificato.
+- `area` è compilata solo per i giorni 2–5 (Sapporo), 6 e 10.
+- Durate dei voli (HB321 ~5h40, GK104 ~1h55) calcolate dagli orari, non da un documento; i link `flightStatus` non sono stati verificati.
+- Giorno 6: mancano l'orario reale di check-out e il trasferimento hotel → New Chitose.
 
 **Mancante** (non si sa ancora, chiedere al proprietario)
 - Volo di andata e tutto il giorno 1; alloggio della notte del 25 gen.
-- Alloggi dal 30 gen al 3 feb (giorni 6–9) e trasferimento a Narita del giorno 10.
+- Alloggi dal 30 gen al 3 feb (giorni 6–9, a Tokyo o dintorni: il 30 si atterra a Narita) e trasferimento a Narita del giorno 10.
 - Tutte le tappe giornaliere; `CHAPTERS`, `PACKING`, `INFO`, `FLEX`; mappa (`TRIP.mapId`) e itinerario scaricabile (`TRIP.download`).
 
 **Idee discusse col proprietario e NON ancora fatte** — non realizzarle di propria iniziativa, proporle:
