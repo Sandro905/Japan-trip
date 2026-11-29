@@ -135,12 +135,15 @@ const DAYS = [
   num: 1,
   date: { it: "Lunedì 25 gennaio", en: "Monday 25 January", zh: "1月25日 星期一" },
   title: { it: "Arrivo", en: "Arrival", zh: "抵达" },
-  area: NONE,
-  stay: null,
+  area: { it: "Sapporo", en: "Sapporo", zh: "札幌" },
+  stay: "sapporo-garden-palace",
   grad: ["#1F2F4F", "#C9708C"], emoji: "🛬",
   intro: NONE,
   timeline: [
     { t: "—", icon: "🗓️", title: TBD, desc: NONE },
+    { t: "15:00", icon: "🏨", title: { it: "Check-in · Sapporo Garden Palace", en: "Check-in · Sapporo Garden Palace", zh: "入住 · Sapporo Garden Palace" },
+      desc: { it: "Check-in dalle 15:00. Camera Deluxe Twin non fumatori, 5 notti: sono due prenotazioni separate (25–26 e 26–30 gen) per la stessa camera, da far presente alla reception. Tenere a portata entrambe le conferme e un documento con foto; la tassa di soggiorno si paga in hotel.", en: "Check-in from 15:00. Deluxe Twin non-smoking room, 5 nights: two separate bookings (25–26 and 26–30 Jan) for the same room, worth mentioning at reception. Both confirmations and photo ID at hand; the city accommodation tax is paid at the hotel.", zh: "15:00起办理入住。豪华双床无烟房，共5晚：两笔独立预订（1月25–26日与26–30日），同一间房，入住时请向前台说明。备好两份确认单和带照片的证件；住宿税在酒店支付。" },
+      places: [P("Sapporo Garden Palace")] },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -155,9 +158,7 @@ const DAYS = [
   grad: ["#C8402B", "#E0A96D"], emoji: "⛩️",
   intro: NONE,
   timeline: [
-    { t: "15:00", icon: "🏨", title: { it: "Check-in · Sapporo Garden Palace", en: "Check-in · Sapporo Garden Palace", zh: "入住 · Sapporo Garden Palace" },
-      desc: { it: "Check-in dalle 15:00. Camera Deluxe Twin non fumatori, 4 notti. Tenere a portata la conferma Agoda e un documento con foto; la tassa di soggiorno si paga in hotel.", en: "Check-in from 15:00. Deluxe Twin non-smoking room, 4 nights. Agoda confirmation and photo ID at hand; the city accommodation tax is paid at the hotel.", zh: "15:00起办理入住。豪华双床无烟房，共4晚。备好Agoda确认单和带照片的证件；住宿税在酒店支付。" },
-      places: [P("Sapporo Garden Palace")] },
+    { t: "—", icon: "🗓️", title: TBD, desc: NONE },
   ],
   notes: { it: [], en: [], zh: [] },
   transport: NONE,
@@ -332,6 +333,7 @@ const BOOKING_CATS = [
 // Etichette ricorrenti delle righe: scritte una volta, riusate in ogni scheda.
 const LBL = {
   stay:       { it: "Soggiorno",      en: "Stay",           zh: "住宿" },
+  bookings:   { it: "Prenotazioni",   en: "Bookings",       zh: "预订" },
   checkInOut: { it: "Check-in / out", en: "Check-in / out", zh: "入住 / 退房" },
   room:       { it: "Camera",         en: "Room",           zh: "房型" },
   address:    { it: "Indirizzo",      en: "Address",        zh: "地址" },
@@ -353,14 +355,15 @@ const BOOKINGS = [
     map: gm("Sapporo Garden Palace"), img: "img/sapporo-garden-palace.webp", tel: "+81112615702",
     url: "https://www.agoda.com/it-it/sapporo-garden-palace/hotel/sapporo-jp.html",
     rows: [
-      [LBL.stay,       { it: "26 → 30 gen 2027 · 4 notti", en: "26 → 30 Jan 2027 · 4 nights", zh: "2027年1月26日 → 30日 · 4晚" }],
+      [LBL.stay,       { it: "25 → 30 gen 2027 · 5 notti", en: "25 → 30 Jan 2027 · 5 nights", zh: "2027年1月25日 → 30日 · 5晚" }],
+      [LBL.bookings,   { it: "Due prenotazioni separate, stessa camera: notte 25–26 gen + notti 26–30 gen (Agoda)", en: "Two separate bookings, same room: night of 25–26 Jan + nights of 26–30 Jan (Agoda)", zh: "两笔独立预订，同一间房：1月25–26日一晚 + 1月26–30日四晚（Agoda）" }],
       [LBL.checkInOut, { it: "dalle 15:00 / entro le 11:00", en: "from 15:00 / by 11:00", zh: "15:00起 / 11:00前" }],
       [LBL.room,       { it: "Deluxe Twin · non fumatori · 2 adulti", en: "Deluxe Twin · non-smoking · 2 adults", zh: "豪华双床房 · 无烟 · 2位成人" }],
       [LBL.address,    "Kita-1-Jo, Nishi-6, Chuo-ku, Sapporo (札幌市中央区北1条西6丁目)"],
       [LBL.included,   { it: "Wi-Fi gratuito", en: "Free Wi-Fi", zh: "免费Wi-Fi" }],
-      [LBL.cancel,     { it: "Gratuita prima del 23 gen 2027; poi addebito dell'intero soggiorno", en: "Free before 23 Jan 2027; afterwards the entire stay is charged", zh: "2027年1月23日前免费取消；之后收取全部房费" }],
-      [LBL.atCheckin,  { it: "Conferma Agoda + documento con foto intestato a chi ha prenotato; tassa di soggiorno da pagare in hotel", en: "Agoda confirmation + photo ID in the name of the lead guest; city accommodation tax paid at the hotel", zh: "Agoda确认单+与预订人姓名一致的带照片证件；住宿税在酒店支付" }],
-      [LBL.status,     { it: "Prenotato ✓ (Agoda)", en: "Booked ✓ (Agoda)", zh: "已预订 ✓ (Agoda)" }],
+      [LBL.cancel,     { it: "Prenotazione 26–30 gen: gratuita prima del 23 gen 2027; poi addebito dell'intero soggiorno", en: "Booking for 26–30 Jan: free before 23 Jan 2027; afterwards the entire stay is charged", zh: "1月26–30日的预订：2027年1月23日前免费取消；之后收取全部房费" }],
+      [LBL.atCheckin,  { it: "Entrambe le conferme + documento con foto intestato a chi ha prenotato; tassa di soggiorno da pagare in hotel", en: "Both confirmations + photo ID in the name of the lead guest; city accommodation tax paid at the hotel", zh: "两份确认单+与预订人姓名一致的带照片证件；住宿税在酒店支付" }],
+      [LBL.status,     { it: "Prenotato ✓", en: "Booked ✓", zh: "已预订 ✓" }],
     ] },
 
   // ---- VOLI ----
