@@ -335,7 +335,21 @@ const PACKING = [];
 // INFO — per blocco, un array di { it, en, zh }.
 // "bureaucracy" è spuntabile: lì ogni voce ha anche un `id`, come nella valigia.
 // ============================================================
-const INFO = { bureaucracy: [], health: [], transit: [], practical: [] };
+const INFO = {
+  bureaucracy: [],
+  health: [],
+  transit: [],
+  practical: [
+    // Tassa di soggiorno. Tariffe verificate a nov 2026 (avvisi degli hotel di Sapporo; Japan Times per Tokyo).
+    // I totali dipendono dal prezzo della camera a persona per notte, che non è nel sito.
+    { it: "Tassa di soggiorno a Sapporo — a persona, per notte, in base al prezzo della camera a persona (pasti e IVA esclusi): ¥300 sotto ¥20.000 · ¥400 da ¥20.000 a ¥49.999 · ¥1.000 da ¥50.000. Per il Sapporo Garden Palace (5 notti × 2 persone): ¥3.000 in totale nella prima fascia, ¥4.000 nella seconda. Si paga in hotel al check-in, non è compresa nella prenotazione.",
+      en: "Accommodation tax in Sapporo — per person, per night, based on the room rate per person (meals and consumption tax excluded): ¥300 under ¥20,000 · ¥400 from ¥20,000 to ¥49,999 · ¥1,000 from ¥50,000. For the Sapporo Garden Palace (5 nights × 2 people): ¥3,000 in total in the first band, ¥4,000 in the second. Paid at the hotel at check-in, not included in the booking.",
+      zh: "札幌住宿税——按人按晚计，依每人每晚房费（不含餐费和消费税）分档：低于2万日元收300日元 · 2万至49,999日元收400日元 · 5万日元及以上收1,000日元。Sapporo Garden Palace（5晚 × 2人）：第一档合计3,000日元，第二档合计4,000日元。入住时在酒店支付，不含在预订内。" },
+    { it: "Tassa di soggiorno a Tokyo — a persona, per notte, in base al prezzo della camera a persona: nessuna sotto ¥10.000 · ¥100 da ¥10.000 a ¥14.999 · ¥200 da ¥15.000. Per il KOKO HOTEL Akabane Station (4 notti × 2 persone): niente nella prima fascia, ¥800 in totale nella seconda, ¥1.600 nella terza. La nuova tariffa del 3% parte dal 1° aprile 2027 e non riguarda questo viaggio.",
+      en: "Accommodation tax in Tokyo — per person, per night, based on the room rate per person: none under ¥10,000 · ¥100 from ¥10,000 to ¥14,999 · ¥200 from ¥15,000. For the KOKO HOTEL Akabane Station (4 nights × 2 people): nothing in the first band, ¥800 in total in the second, ¥1,600 in the third. The new 3% rate starts on 1 April 2027 and does not affect this trip.",
+      zh: "东京住宿税——按人按晚计，依每人每晚房费分档：低于1万日元免征 · 1万至14,999日元收100日元 · 1.5万日元及以上收200日元。KOKO HOTEL Akabane Station（4晚 × 2人）：第一档免征，第二档合计800日元，第三档合计1,600日元。新的3%税率自2027年4月1日起实施，与本次行程无关。" },
+  ],
+};
 
 // ============================================================
 // BOOKINGS — un record per prenotazione:
