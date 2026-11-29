@@ -188,6 +188,9 @@ body{
   border-radius:var(--radius);padding:16px;
 }
 .card + .card{margin-top:10px}
+/* inside a grid list the gap already spaces the cards: the extra margin would push
+   every card after the first 10px lower than its neighbour on two-column screens */
+.daylist > .card + .card{margin-top:0}
 
 .empty{
   border:1px dashed var(--line);border-radius:var(--radius);
@@ -421,7 +424,10 @@ body{
 }
 
 /* bookings table (cards on mobile) */
-.bookcard{display:grid;gap:4px}
+/* align-content:start — on wide screens cards sit two per row and share the row height:
+   without it the taller neighbour stretches this card's rows and buttons */
+.bookcard{display:grid;gap:4px;align-content:start}
+.bookcard > .maplink{align-self:start}
 .bookcard .bphoto{display:block;width:calc(100% + 32px);max-width:none;margin:-16px -16px 10px;aspect-ratio:16/10;object-fit:cover;border-radius:9px 9px 0 0}
 .bookcard .maplinks{margin-top:9px}
 .bookcard .maplinks .maplink{margin-top:0}

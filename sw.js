@@ -2,7 +2,7 @@
 // All repos of one GitHub Pages user share ONE origin (and one CacheStorage):
 // only touch caches with our own prefix, never the sibling sites' ones.
 const PREFIX = "japan2027-";
-const CACHE = PREFIX + "v2";
+const CACHE = PREFIX + "v3";
 const CORE = [
   "./",
   "./index.html",
