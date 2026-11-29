@@ -390,7 +390,7 @@ const BOOKINGS = [
     ] },
   { id: "koko-hotel-akabane", cat: "alloggi", s: "🏨", what: "KOKO HOTEL Akabane Station",
     sub: { it: "Tokyo · Akabane (Kita-ku)", en: "Tokyo · Akabane (Kita-ku)", zh: "东京 · 赤羽（北区）" },
-    map: gm("KOKO HOTEL Akabane Station"), tel: "+81359938800",
+    map: gm("KOKO HOTEL Akabane Station"), img: "img/koko-hotel-akabane.webp", tel: "+81359938800",
     rows: [
       [LBL.stay,       { it: "30 gen → 3 feb 2027 · 4 notti", en: "30 Jan → 3 Feb 2027 · 4 nights", zh: "2027年1月30日 → 2月3日 · 4晚" }],
       [LBL.bookings,   { it: "Due prenotazioni separate, stesso tipo di camera: notti 30 gen–2 feb (Agoda) + notte 2–3 feb (pagata online in anticipo)", en: "Two separate bookings, same room type: nights of 30 Jan–2 Feb (Agoda) + night of 2–3 Feb (prepaid online)", zh: "两笔独立预订，同一房型：1月30日–2月2日三晚（Agoda）+ 2月2–3日一晚（已在线预付）" }],

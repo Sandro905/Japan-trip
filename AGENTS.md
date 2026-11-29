@@ -219,7 +219,7 @@ Checklist manuale minima dopo modifiche grosse: home nelle 3 lingue → una pagi
 **Inserito**
 - Giorni 1–10: date corrette (lun 25 gen → mer 3 feb 2027).
 - Alloggio: Sapporo Garden Palace, 25 → 30 gen (5 notti; due prenotazioni separate per la stessa camera: 25–26 a parte, 26–30 su Agoda). Scheda in `BOOKINGS`, `stay` nei giorni 1–5, tappa di check-in nel giorno 1 (senza orario: possibile dalle 15:00, l'atterraggio è alle 14:05) e di check-out nel giorno 6 (senza orario: il limite è 11:00 ma il volo parte alle 11:05).
-- Alloggio: KOKO HOTEL Akabane Station (Tokyo), 30 gen → 3 feb (4 notti; due prenotazioni separate: 30 gen–2 feb su Agoda, 2–3 feb a parte con colazione del 3). Scheda in `BOOKINGS` (senza foto), `stay` nei giorni 6–9, check-in nel giorno 6 (15:00), nota sul cambio di prenotazione nel giorno 9, colazione e check-out nel giorno 10 (11:00).
+- Alloggio: KOKO HOTEL Akabane Station (Tokyo), 30 gen → 3 feb (4 notti; due prenotazioni separate: 30 gen–2 feb su Agoda, 2–3 feb a parte con colazione del 3). Scheda in `BOOKINGS`, `stay` nei giorni 6–9, check-in nel giorno 6 (15:00), nota sul cambio di prenotazione nel giorno 9, colazione e check-out nel giorno 10 (11:00).
 - Volo di andata: UO866 HK Express, Hong Kong T2 02:55 → Fukuoka 07:10, poi HD113 Air Do, Fukuoka 11:50 → Sapporo New Chitose 14:05, 25 gen. Scalo di 4h40 con bagagli da ritirare e reimbarcare. Due schede in `BOOKINGS` e tappe nel giorno 1.
 - Volo interno: GK104 Jetstar Japan, Sapporo New Chitose 11:05 → Tokyo Narita T3 13:00, 30 gen. Scheda in `BOOKINGS` (con franchigia bagagli) e tappe nel giorno 6.
 - Volo di ritorno: HB321 Tokyo Narita 15:10 → Hong Kong 19:50, 3 feb. Scheda in `BOOKINGS` e tappe nel giorno 10.
